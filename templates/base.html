@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Velatron{% endblock %}</title>
+  <script>window.VLTN = {{ vltn_public|tojson }};</script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.6/lib/index.iife.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% block nav %}
+    {% include "partials/_nav.html" %}
+    {% include "partials/_drawer.html" %}
+  {% endblock %}
+
+  {% block content %}{% endblock %}
+
+  {% block footer %}
+    {% include "partials/_footer.html" %}
+  {% endblock %}
+
+  <script src="{{ url_for('static', filename='js/modules/swal-theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/wallet/phantom.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/modules/nav.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

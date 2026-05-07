@@ -1,0 +1,33 @@
+<section class="section section-buy" id="buy">
+  <div class="container">
+    <header class="section-head reveal" data-reveal="up">
+      <span class="eyebrow">// Onboarding</span>
+      <h2 class="section-title">Get $VLTN in <span class="accent">four steps.</span></h2>
+      <p class="section-lead">If you've used a Solana wallet before, you'll be in under two minutes.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step card-glass reveal" data-reveal="up" data-delay="1">
+        <span class="step-num">01</span>
+        <h3 class="step-title">Get a Solana wallet</h3>
+        <p class="step-desc">Install <a href="https://phantom.app" target="_blank" rel="noopener" class="link">Phantom</a> on desktop or mobile. Free, non-custodial, takes 30 seconds.</p>
+      </li>
+      <li class="step card-glass reveal" data-reveal="up" data-delay="2">
+        <span class="step-num">02</span>
+        <h3 class="step-title">Fund with SOL</h3>
+        <p class="step-desc">Buy SOL on any exchange and withdraw to your Phantom address. Keep some for fees (~0.005 SOL/trade).</p>
+      </li>
+      <li class="step card-glass reveal" data-reveal="up" data-delay="3">
+        <span class="step-num">03</span>
+        <h3 class="step-title">Open Raydium</h3>
+        <p class="step-desc">Go to Raydium swap, paste the official contract: <span class="mono text-neon">{{ TOKEN.contract[:6] }}…{{ TOKEN.contract[-6:] }}</span> Always verify before swapping.</p>
+      </li>
+      <li class="step card-glass reveal" data-reveal="up" data-delay="4">
+        <span class="step-num">04</span>
+        <h3 class="step-title">Swap SOL → VLTN</h3>
+        <p class="step-desc">Set slippage to 1–2% on Raydium, confirm in Phantom, and welcome to the Ledger League.</p>
+        <a href="{{ TOKEN.raydium_url }}" target="_blank" rel="noopener" class="btn btn-neon btn-sm">Open Raydium →</a>
+      </li>
+    </ol>
+  </div>
+</section>

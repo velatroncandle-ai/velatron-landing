@@ -1,0 +1,56 @@
+PHASES = [
+    {
+        "id": 1,
+        "title": "Launch",
+        "status": "done",
+        "status_label": "Live",
+        "items": [
+            "Deploy token on Pump.fun",
+            "Activate wallets and anti-bot protection",
+            "First wave of holders and content",
+            "DEX Screener listing",
+        ],
+    },
+    {
+        "id": 2,
+        "title": "Awareness",
+        "status": "live",
+        "status_label": "In Progress",
+        "items": [
+            "Meme campaign and reels",
+            "Influencer partnerships",
+            "Influencer ambassador program",
+            "First community rewards",
+            "Velatron merchandise",
+            "Velatron Bot utility",
+        ],
+    },
+    {
+        "id": 3,
+        "title": "Expansion",
+        "status": "next",
+        "status_label": "Next",
+        "items": [
+            "Aggregator listings (Birdeye, Gecko, CMC)",
+            "Exchange listings",
+            "Telegram bots & NFT integration",
+            "Real video game",
+            "Merchandise brand",
+            "Staking design",
+        ],
+    },
+    {
+        "id": 4,
+        "title": "Velatron Universe",
+        "status": "planned",
+        "status_label": "Vision",
+        "items": [
+            "PDX Beam integration",
+            "Animal protection initiative",
+            "Web comics platform",
+            "Short animated videos",
+            "Merch, collabs, and events",
+            "Real metaverse build",
+        ],
+    },
+]

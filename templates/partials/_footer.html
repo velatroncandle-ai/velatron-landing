@@ -1,0 +1,57 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark">▲</span>
+          <span class="brand-name">VELATRON</span>
+        </div>
+        <p class="muted footer-tag">{{ HERO.subline }}</p>
+        <button class="copy-pill mono" data-copy="{{ TOKEN.contract }}" type="button">
+          <span class="copy-text">{{ TOKEN.contract }}</span>
+          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Project</h4>
+        <a href="/#lore">Lore</a>
+        <a href="/#tokenomics">Tokenomics</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/whitepaper">Whitepaper</a>
+        <a href="/lore">Full Lore</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Ecosystem</h4>
+        <a href="/comic">Comics</a>
+        <a href="/music/">Music</a>
+        <a href="/game/">Games</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Trade</h4>
+        <a href="{{ TOKEN.raydium_url }}" target="_blank" rel="noopener">Raydium</a>
+        <a href="{{ TOKEN.dexscreener_url }}" target="_blank" rel="noopener">DEX Screener</a>
+        <a href="{{ TOKEN.solscan_url }}" target="_blank" rel="noopener">Solscan</a>
+        <a href="{{ TOKEN.birdeye_url }}" target="_blank" rel="noopener">Birdeye</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Community</h4>
+        {% for s in SOCIAL_LINKS[:4] %}
+          <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>
+        {% endfor %}
+        <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="muted">&copy; 2026 Velatron. All rights reserved.</span>
+      <a href="/legal" class="muted">Legal &amp; Disclaimer</a>
+    </div>
+  </div>
+</footer>

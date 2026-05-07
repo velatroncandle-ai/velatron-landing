@@ -1,0 +1,121 @@
+{% set ns = namespace(cum=0, parts=[]) %}
+{% for d in DISTRIBUTION %}
+  {% set start = (ns.cum * 3.6) | round(2) %}
+  {% set end = ((ns.cum + d.pct) * 3.6) | round(2) %}
+  {% set _ = ns.parts.append(d.color ~ " " ~ start ~ "deg " ~ end ~ "deg") %}
+  {% set ns.cum = ns.cum + d.pct %}
+{% endfor %}
+
+<section class="section section-tokenomics" id="tokenomics">
+  <div class="container">
+    <header class="section-head reveal" data-reveal="up">
+      <span class="eyebrow">// Tokenomics</span>
+      <h2 class="section-title">Built for <span class="accent">sustainable green.</span></h2>
+      <p class="section-lead">Fixed supply. Zero tax. Liquidity locked. On-chain receipts.</p>
+    </header>
+
+    <div class="stats-row reveal" data-reveal="up">
+      {% for s in STATS %}
+        <div class="badge-stat">
+          <span class="label">{{ s.label }}</span>
+          <span class="value">
+            <span class="counter" data-target="{{ s.value }}">{{ s.value }}</span>
+            {% if s.suffix %}<span class="suffix">{{ s.suffix }}</span>{% endif %}
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="tokenomics-grid">
+      <div class="donut-wrap reveal" data-reveal="scale">
+        <div class="donut" style="background: conic-gradient({{ ns.parts | join(', ') }});">
+          <div class="donut-hole">
+            <span class="donut-supply mono">1B</span>
+            <span class="donut-label muted">VLTN supply</span>
+          </div>
+        </div>
+        <div class="donut-glow" aria-hidden="true"></div>
+      </div>
+
+      <ul class="distribution-list reveal" data-reveal="up" data-delay="1">
+        {% for d in DISTRIBUTION %}
+          <li class="dist-row">
+            <span class="dist-swatch" style="background: {{ d.color }};"></span>
+            <div class="dist-meta">
+              <div class="dist-head">
+                <span class="dist-label">{{ d.label }}</span>
+                <span class="dist-pct mono">{{ d.pct }}%</span>
+              </div>
+              <div class="dist-sub">
+                <span class="mono muted">{{ d.amount }} VLTN</span>
+                <span class="muted dist-blurb">· {{ d.blurb }}</span>
+              </div>
+              <div class="dist-bar"><span style="width: {{ d.pct }}%; background: {{ d.color }};"></span></div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="wallets-grid">
+      <div class="wallet-card card-glass reveal" data-reveal="up">
+        <div class="wallet-head">
+          <span class="eyebrow" style="margin:0;">Contract</span>
+          <span class="chip chip-done">Verified</span>
+        </div>
+        <button class="copy-pill mono" data-copy="{{ TOKEN.contract }}" type="button">
+          <span class="copy-text">{{ TOKEN.contract }}</span>
+          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+          </svg>
+        </button>
+        <div class="wallet-links">
+          <a href="{{ TOKEN.solscan_url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Solscan</a>
+          <a href="{{ TOKEN.birdeye_url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Birdeye</a>
+          <a href="{{ TOKEN.dexscreener_url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">DEX Screener</a>
+        </div>
+      </div>
+
+      <div class="wallet-card card-glass reveal" data-reveal="up" data-delay="1">
+        <div class="wallet-head">
+          <span class="eyebrow" style="margin:0;">Dev wallet</span>
+          <span class="chip">Public</span>
+        </div>
+        <button class="copy-pill mono" data-copy="{{ TOKEN.dev_wallet }}" type="button">
+          <span class="copy-text">{{ TOKEN.dev_wallet }}</span>
+          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+          </svg>
+        </button>
+        <p class="wallet-note muted">All wallet activity is trackable on-chain via Solscan and Birdeye.</p>
+      </div>
+
+      <div class="wallet-card card-glass reveal" data-reveal="up" data-delay="2">
+        <div class="wallet-head">
+          <span class="eyebrow" style="margin:0;">Burn wallet</span>
+          <span class="chip chip-next">Sporadic burns</span>
+        </div>
+        <button class="copy-pill mono" data-copy="{{ TOKEN.burn_wallet }}" type="button">
+          <span class="copy-text">{{ TOKEN.burn_wallet }}</span>
+          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+          </svg>
+        </button>
+        <p class="wallet-note muted">Sporadic burns from the development reserve to reinforce scarcity.</p>
+      </div>
+
+      <div class="wallet-card card-glass card-cyan reveal" data-reveal="up" data-delay="3">
+        <div class="wallet-head">
+          <span class="eyebrow" style="margin:0;color:var(--vltn-cyan);">Streamflow lock</span>
+          <span class="chip chip-live">{{ TOKEN.locked_pct }}</span>
+        </div>
+        <p class="text-cyan mono lock-amt">{{ TOKEN.locked_amount }} VLTN</p>
+        <p class="wallet-note muted">Locked through Streamflow — verifiable on-chain. More tokens locked as the project grows.</p>
+        <a href="{{ TOKEN.streamflow_url }}" target="_blank" rel="noopener" class="btn btn-cyan btn-sm">View on Streamflow →</a>
+      </div>
+    </div>
+  </div>
+</section>

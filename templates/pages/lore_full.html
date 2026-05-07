@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}The Lore of Velatron · Guardian of the Bullrun{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/doc.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/landing.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="doc-shell">
+  <div class="container">
+    <header class="lore-hero">
+      <span class="eyebrow">// Character Codex</span>
+      <h1 class="section-title">Who is <span class="accent">Velatron?</span></h1>
+      <p class="slogan">{{ SLOGAN }}</p>
+    </header>
+
+    <article class="doc-body" style="margin: 0 auto;">
+      <section class="lore-section doc-section">
+        <h2>Origin</h2>
+        <p>{{ ORIGIN }}</p>
+      </section>
+
+      <section class="lore-section doc-section">
+        <h2>Mission</h2>
+        <ul>{% for m in MISSION %}<li>{{ m }}</li>{% endfor %}</ul>
+      </section>
+
+      <section class="lore-section doc-section">
+        <h2>Physical traits</h2>
+        <ul>{% for p in PHYSICAL %}<li>{{ p }}</li>{% endfor %}</ul>
+      </section>
+
+      <section class="lore-section">
+        <h2>Powers</h2>
+        <div class="grid grid-3 powers-grid" style="margin-top: var(--space-5);">
+          {% for p in POWERS %}
+            <article class="card-glass card-feature tilt">
+              <div class="card-icon">{{ p.icon }}</div>
+              <h3 class="card-title">{{ p.name }}</h3>
+              <p class="card-text">{{ p.desc }}</p>
+              <div class="card-meta">{{ p.side }} candle</div>
+            </article>
+          {% endfor %}
+        </div>
+
+        <div class="grid grid-2 powers-grid powers-ult" style="margin-top: var(--space-5);">
+          <article class="card-glass card-feature card-cyan tilt">
+            <div class="card-icon">{{ ULTIMATE.icon }}</div>
+            <h3 class="card-title">{{ ULTIMATE.name }}</h3>
+            <p class="card-text">{{ ULTIMATE.desc }}</p>
+          </article>
+          <article class="card-glass card-feature card-cyan tilt">
+            <div class="card-icon">{{ ASCENSION.icon }}</div>
+            <h3 class="card-title">{{ ASCENSION.name }}</h3>
+            <p class="card-text">{{ ASCENSION.desc }}</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lore-section">
+        <h2>Villains</h2>
+        <p>Every bullrun has its hunters. Velatron faces six.</p>
+        <div class="grid grid-3 villains-grid" style="margin-top: var(--space-5);">
+          {% for v in VILLAINS %}
+            <article class="card-glass card-feature card-red tilt">
+              <div class="card-icon">{{ v.icon }}</div>
+              <h3 class="card-title">{{ v.name }}</h3>
+              <p class="card-text">{{ v.desc }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <div class="callout" style="margin-top: var(--space-7);">
+        <p>The lore continues across the comics, music, and games of the Velatron Ecosystem. <a href="/comic" class="text-neon">Open the comic reader</a> to dive in.</p>
+      </div>
+    </article>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts_extra %}
+  <script src="{{ url_for('static', filename='js/modules/reveal.js') }}"></script>
+{% endblock %}

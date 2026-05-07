@@ -1,0 +1,36 @@
+<section class="section section-roadmap" id="roadmap">
+  <div class="container">
+    <header class="section-head reveal" data-reveal="up">
+      <span class="eyebrow">// Roadmap</span>
+      <h2 class="section-title">From launch to <span class="accent">universe.</span></h2>
+      <p class="section-lead">Four phases. Built step by step. No shortcuts.</p>
+    </header>
+
+    <ol class="timeline">
+      {% for p in PHASES %}
+        <li class="phase phase-{{ p.status }} reveal" data-reveal="up" data-delay="{{ loop.index }}">
+          <div class="phase-marker">
+            <span class="phase-num">{{ '%02d' % p.id }}</span>
+            <span class="phase-line" aria-hidden="true"></span>
+          </div>
+          <div class="phase-card card-glass">
+            <div class="phase-head">
+              <h3 class="phase-title">Phase {{ p.id }} · {{ p.title }}</h3>
+              <span class="chip chip-{{ p.status }}">{{ p.status_label }}</span>
+            </div>
+            <ul class="phase-items">
+              {% for item in p["items"] %}
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span>{{ item }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

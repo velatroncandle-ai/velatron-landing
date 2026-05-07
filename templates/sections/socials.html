@@ -1,0 +1,20 @@
+<section class="section section-socials" id="socials">
+  <div class="container">
+    <header class="section-head reveal" data-reveal="up">
+      <span class="eyebrow">// Community</span>
+      <h2 class="section-title">This is your <span class="accent">bullrun.</span></h2>
+      <p class="section-lead">We don't do followers — we do believers. Join the league.</p>
+    </header>
+
+    <div class="socials-grid">
+      {% for s in SOCIAL_LINKS %}
+        <a href="{{ s.url }}" target="_blank" rel="noopener"
+           class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="{{ loop.index0 % 4 + 1 }}">
+          <span class="social-icon">{{ s.icon }}</span>
+          <span class="social-name">{{ s.name }}</span>
+          <span class="social-handle muted mono">{{ s.handle }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

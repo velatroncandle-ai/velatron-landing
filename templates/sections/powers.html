@@ -1,0 +1,36 @@
+<section class="section section-powers" id="powers">
+  <div class="container">
+    <header class="section-head reveal" data-reveal="up">
+      <span class="eyebrow">// Arsenal</span>
+      <h2 class="section-title">Three green candles. <span class="accent-cyan">One ascension.</span></h2>
+      <p class="section-lead">The signature powers of the Guardian — defensive, offensive, and ultimate.</p>
+    </header>
+
+    <div class="grid grid-3 powers-grid">
+      {% for p in POWERS %}
+        <article class="card-glass card-feature tilt reveal" data-reveal="up" data-delay="{{ loop.index }}">
+          <div class="card-icon">{{ p.icon }}</div>
+          <h3 class="card-title">{{ p.name }}</h3>
+          <p class="card-text">{{ p.desc }}</p>
+          <div class="card-meta">{{ p.side }} candle</div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="grid grid-2 powers-grid powers-ult">
+      <article class="card-glass card-feature card-cyan tilt reveal" data-reveal="up">
+        <div class="card-icon">{{ ULTIMATE.icon }}</div>
+        <h3 class="card-title">{{ ULTIMATE.name }}</h3>
+        <p class="card-text">{{ ULTIMATE.desc }}</p>
+        <div class="card-meta">Special ability</div>
+      </article>
+
+      <article class="card-glass card-feature card-cyan tilt reveal" data-reveal="up" data-delay="2">
+        <div class="card-icon">{{ ASCENSION.icon }}</div>
+        <h3 class="card-title">{{ ASCENSION.name }}</h3>
+        <p class="card-text">{{ ASCENSION.desc }}</p>
+        <div class="card-meta">Ultimate form</div>
+      </article>
+    </div>
+  </div>
+</section>

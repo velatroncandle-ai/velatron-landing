@@ -1,0 +1,20 @@
+<section class="section section-listings" id="listings">
+  <div class="container">
+    <header class="section-head reveal" data-reveal="up">
+      <span class="eyebrow">// Listing Targets</span>
+      <h2 class="section-title">Where we're <span class="accent-cyan">heading.</span></h2>
+      <p class="section-lead">Phase-3 ambitions. Listed when volume, holders, and timing align — never sooner.</p>
+    </header>
+
+    <div class="marquee reveal" data-reveal="fade">
+      <div class="marquee-track">
+        {% for t in LISTING_TARGETS %}
+          <div class="marquee-item"><img src="{{ t.logo }}" alt="{{ t.name }}"></div>
+        {% endfor %}
+        {% for t in LISTING_TARGETS %}
+          <div class="marquee-item" aria-hidden="true"><img src="{{ t.logo }}" alt=""></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,89 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--vltn-surface-glass);
+  border: 1px solid var(--vltn-border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--vltn-text);
+  backdrop-filter: blur(var(--blur-sm));
+  -webkit-backdrop-filter: blur(var(--blur-sm));
+}
+
+.pill-neon { color: var(--vltn-neon); border-color: var(--vltn-border-strong); }
+.pill-cyan { color: var(--vltn-cyan); border-color: var(--vltn-border-cyan); }
+.pill-amber { color: var(--vltn-amber); border-color: rgba(255, 181, 71, 0.32); }
+.pill-red { color: var(--vltn-red); border-color: var(--vltn-border-red); }
+
+.pill-live {
+  color: var(--vltn-neon);
+  border-color: var(--vltn-border-strong);
+  background: rgba(0, 255, 156, 0.06);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: var(--tracking-cap);
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--vltn-text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chip-done {
+  color: var(--vltn-neon);
+  background: rgba(0, 255, 156, 0.08);
+  border-color: var(--vltn-border-strong);
+}
+
+.chip-live {
+  color: var(--vltn-cyan);
+  background: rgba(58, 214, 255, 0.08);
+  border-color: var(--vltn-border-cyan);
+}
+
+.chip-next {
+  color: var(--vltn-amber);
+  background: rgba(255, 181, 71, 0.08);
+  border-color: rgba(255, 181, 71, 0.32);
+}
+
+.chip-planned {
+  color: var(--vltn-text-muted);
+}
+
+.badge-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-4);
+  border: 1px solid var(--vltn-border);
+  border-radius: var(--radius-md);
+  background: var(--vltn-surface-glass);
+  backdrop-filter: blur(var(--blur-sm));
+  -webkit-backdrop-filter: blur(var(--blur-sm));
+}
+
+.badge-stat .label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: var(--tracking-cap);
+  text-transform: uppercase;
+  color: var(--vltn-text-muted);
+}
+
+.badge-stat .value {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--vltn-neon);
+  text-shadow: 0 0 14px var(--vltn-neon-soft);
+}

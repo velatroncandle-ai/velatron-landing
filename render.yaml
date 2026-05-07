@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: velatron
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 60 --workers 2
+    envVars:
+      - key: TOKEN_MINT
+        value: 9Z3FmHsMvETwp42RS5U5bQ6HWztorCNgbjzAWRGPpump
+      - key: MERCHANT_WALLET
+        sync: false
+      - key: RPC_URL
+        sync: false
+      - key: ALCHEMY_API_KEY
+        sync: false
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        sync: false
+      - key: FLASK_DEBUG
+        value: "0"

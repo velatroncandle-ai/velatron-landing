@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Legal &amp; Disclaimer · Velatron{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/doc.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="doc-shell">
+  <div class="container container-narrow">
+    <header class="doc-hero">
+      <span class="eyebrow">// Legal</span>
+      <h1>Disclaimer &amp; <span class="accent">terms.</span></h1>
+      <p>Read this before using the site or interacting with the {{ TOKEN.symbol }} token.</p>
+    </header>
+
+    <article class="doc-body" style="margin: 0 auto;">
+      <div class="callout callout-warn">
+        <p><strong>This is not financial advice.</strong> Velatron is a meme token project built for storytelling, fun, and community engagement. Nothing on this site constitutes investment, legal, or tax advice.</p>
+      </div>
+
+      <ul class="legal-list" style="margin-top: var(--space-6);">
+        <li><strong>Volatility</strong>. Cryptocurrency markets are highly volatile. The value of {{ TOKEN.symbol }} can rise and fall sharply. You may lose some or all of the funds you commit. Only allocate what you can afford to lose.</li>
+        <li><strong>No guarantees</strong>. Roadmap items, listing targets, and partnership references are aspirational. They depend on community, market, and regulatory conditions and may change without notice.</li>
+        <li><strong>Self-custody</strong>. Velatron is a non-custodial project. You are responsible for your own wallets, seed phrases, and transactions. The project cannot recover lost wallets or reverse on-chain transactions.</li>
+        <li><strong>Verify the contract</strong>. The official {{ TOKEN.symbol }} contract is <span class="mono">{{ TOKEN.contract }}</span>. Always verify before swapping. Phishing tokens with similar names may exist.</li>
+        <li><strong>Third-party tools</strong>. Phantom, Raydium, DEX Screener, Solscan, Birdeye, Streamflow, Pump.fun and other linked services are independent third parties. Velatron is not responsible for their operation, downtime, or security.</li>
+        <li><strong>Jurisdiction</strong>. The site is provided "as is." Use is restricted in jurisdictions where it is unlawful. You are responsible for complying with the laws and regulations applicable to you.</li>
+        <li><strong>Tax</strong>. You are solely responsible for any tax obligations from holding, swapping, or transferring {{ TOKEN.symbol }}. Consult a qualified professional in your jurisdiction.</li>
+        <li><strong>No solicitation</strong>. Nothing on this site is an offer or solicitation to buy or sell securities or any financial instrument.</li>
+      </ul>
+
+      <p style="margin-top: var(--space-6);" class="muted">Questions about this notice? Contact <a href="mailto:{{ CONTACT_EMAIL }}" class="text-neon">{{ CONTACT_EMAIL }}</a>.</p>
+
+      <p class="muted">&copy; 2026 Velatron. All rights reserved.</p>
+    </article>
+  </div>
+</main>
+{% endblock %}

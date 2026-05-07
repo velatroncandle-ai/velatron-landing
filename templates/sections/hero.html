@@ -1,0 +1,66 @@
+<section class="hero" id="hero">
+  <div class="bg-mesh"></div>
+  <div class="scanline"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill pill-live reveal" data-reveal="fade">
+        <span class="live-dot"></span>
+        <span>{{ HERO.live_label }}</span>
+        <span class="muted mono">·</span>
+        <span class="mono">since Feb 2026</span>
+      </span>
+
+      <h1 class="hero-title reveal" data-reveal="up" data-delay="1">
+        <span class="hero-line">{{ HERO.tagline_line1 }}</span>
+        <span class="hero-line accent">{{ HERO.tagline_line2 }}</span>
+      </h1>
+
+      <p class="hero-sub reveal" data-reveal="up" data-delay="2">{{ HERO.subline }}</p>
+
+      <div class="hero-actions reveal" data-reveal="up" data-delay="3">
+        <a href="{{ TOKEN.raydium_url }}" target="_blank" rel="noopener" class="btn btn-neon btn-lg">
+          <span>Buy {{ TOKEN.symbol }}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/whitepaper" class="btn btn-ghost btn-lg">Read Whitepaper</a>
+        <a href="{{ TOKEN.dexscreener_url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-lg btn-icon" title="Live chart">📈</a>
+      </div>
+
+      <div class="hero-meta reveal" data-reveal="fade" data-delay="4">
+        <div class="meta-item"><span class="muted">Chain</span><strong>{{ TOKEN.chain }}</strong></div>
+        <div class="meta-item"><span class="muted">Supply</span><strong class="mono">{{ TOKEN.supply_display }}</strong></div>
+        <div class="meta-item"><span class="muted">Tax</span><strong class="text-neon">{{ TOKEN.tax }}</strong></div>
+        <div class="meta-item"><span class="muted">Locked</span><strong class="text-cyan">{{ TOKEN.locked_pct }}</strong></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" data-reveal="scale" data-delay="2">
+      <div class="hero-card card-glass">
+        <div class="hero-card-header">
+          <span class="chip chip-live"><span class="live-dot"></span>VLTN/SOL</span>
+          <span class="mono muted">solana mainnet</span>
+        </div>
+        <div class="hero-candles" aria-hidden="true">
+          <span class="candle up h1"></span>
+          <span class="candle dn h2"></span>
+          <span class="candle up h3"></span>
+          <span class="candle up h4"></span>
+          <span class="candle dn h5"></span>
+          <span class="candle up h6"></span>
+          <span class="candle up h7"></span>
+          <span class="candle up h8"></span>
+          <span class="candle up h9"></span>
+          <span class="candle dn h10"></span>
+          <span class="candle up h11"></span>
+          <span class="candle up h12"></span>
+        </div>
+        <div class="hero-card-grid">
+          <div class="badge-stat"><span class="label">Holders</span><span class="value">5.4K+</span></div>
+          <div class="badge-stat"><span class="label">Locked</span><span class="value">{{ TOKEN.locked_pct }}</span></div>
+        </div>
+      </div>
+      <div class="hero-glow float-y" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>

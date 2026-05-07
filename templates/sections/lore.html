@@ -1,0 +1,31 @@
+<section class="section section-lore" id="lore">
+  <div class="container">
+    <div class="lore-grid">
+      <div class="lore-copy reveal" data-reveal="up">
+        <span class="eyebrow">// Lore</span>
+        <h2 class="section-title">Born from the <span class="accent">green candle</span>.</h2>
+        <p class="section-lead">{{ ORIGIN }}</p>
+
+        <div class="lore-mission stack">
+          {% for m in MISSION %}
+            <div class="mission-item">
+              <span class="mission-dot"></span>
+              <span>{{ m }}</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <a href="/lore" class="btn btn-ghost">Read full lore →</a>
+      </div>
+
+      <figure class="lore-quote reveal" data-reveal="up" data-delay="2">
+        <div class="quote-glow"></div>
+        <blockquote class="card-glass">
+          <span class="quote-mark">“</span>
+          <p>{{ SLOGAN }}</p>
+          <footer class="mono muted">— Velatron</footer>
+        </blockquote>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+<section class="section section-villains" id="villains">
+  <div class="bg-mesh villains-mesh"></div>
+
+  <div class="container section-content">
+    <header class="section-head reveal" data-reveal="up">
+      <span class="eyebrow">// Antagonists</span>
+      <h2 class="section-title">The <span style="color:var(--vltn-red);text-shadow:0 0 24px rgba(255,77,109,.4);">red candle</span> league.</h2>
+      <p class="section-lead">Every bullrun has its hunters. Velatron faces six.</p>
+    </header>
+
+    <div class="grid grid-3 villains-grid">
+      {% for v in VILLAINS %}
+        <article class="card-glass card-feature card-red tilt reveal" data-reveal="up" data-delay="{{ loop.index0 % 3 + 1 }}">
+          <div class="card-icon villain-icon">{{ v.icon }}</div>
+          <h3 class="card-title">{{ v.name }}</h3>
+          <p class="card-text">{{ v.desc }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

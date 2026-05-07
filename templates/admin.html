@@ -1,314 +1,33 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration Panel - Velatron Comics</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+{% extends "base.html" %}
 
-    body {
-      font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
-      background: linear-gradient(to bottom, #0a1520, #162838);
-      color: #e0e0e0;
-      min-height: 100vh;
-      padding: 20px;
-    }
+{% block title %}Velatron Admin{% endblock %}
 
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/admin.css') }}">
+{% endblock %}
 
-    header {
-      text-align: center;
-      padding: 30px 0;
-      border-bottom: 2px solid rgba(0, 255, 136, 0.3);
-      margin-bottom: 40px;
-    }
+{% block body_class %}admin-page{% endblock %}
 
-    h1 {
-      color: #00ff88;
-      font-size: 36px;
-      text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      color: rgba(224, 224, 224, 0.7);
-      font-size: 16px;
-    }
-
-    .form-card {
-      background: linear-gradient(135deg, #1a2a3a 0%, #0f1f2f 100%);
-      border-radius: 15px;
-      padding: 40px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-      border: 2px solid rgba(0, 255, 136, 0.2);
-      margin-bottom: 30px;
-    }
-
-    .form-group {
-      margin-bottom: 25px;
-    }
-
-    label {
-      display: block;
-      color: #00ff88;
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      letter-spacing: 0.5px;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    select {
-      width: 100%;
-      padding: 15px;
-      background: rgba(10, 21, 32, 0.8);
-      border: 2px solid rgba(0, 255, 136, 0.3);
-      border-radius: 10px;
-      color: #e0e0e0;
-      font-size: 16px;
-      outline: none;
-      transition: all 0.3s ease;
-    }
-
-    input[type="text"]:focus,
-    input[type="number"]:focus,
-    select:focus {
-      border-color: #00ff88;
-      box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
-    }
-
-    .file-upload {
-      position: relative;
-      display: inline-block;
-      width: 100%;
-    }
-
-    input[type="file"] {
-      display: none;
-    }
-
-    .file-label {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 30px;
-      background: rgba(10, 21, 32, 0.8);
-      border: 3px dashed rgba(0, 255, 136, 0.4);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-align: center;
-    }
-
-    .file-label:hover {
-      border-color: #00ff88;
-      background: rgba(0, 255, 136, 0.1);
-      box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
-    }
-
-    .file-label-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .file-icon {
-      font-size: 48px;
-    }
-
-    .file-text {
-      font-size: 16px;
-      color: #e0e0e0;
-    }
-
-    .file-name {
-      margin-top: 10px;
-      padding: 10px;
-      background: rgba(0, 255, 136, 0.1);
-      border-radius: 5px;
-      color: #00ff88;
-      font-size: 14px;
-      word-break: break-all;
-    }
-
-    .help-text {
-      font-size: 13px;
-      color: rgba(224, 224, 224, 0.6);
-      margin-top: 8px;
-      font-style: italic;
-    }
-
-    button[type="submit"] {
-      width: 100%;
-      padding: 18px;
-      background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
-      border: none;
-      border-radius: 10px;
-      color: #0a1520;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
-    }
-
-    button[type="submit"]:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(0, 255, 136, 0.6);
-    }
-
-    button[type="submit"]:active {
-      transform: translateY(0);
-    }
-
-    button[type="submit"]:disabled {
-      background: #555;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .back-link {
-      display: inline-block;
-      padding: 12px 24px;
-      background: linear-gradient(135deg, #1a3a2a 0%, #0f2520 100%);
-      border: 2px solid #00ff88;
-      border-radius: 8px;
-      color: #00ff88;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      margin-bottom: 20px;
-    }
-
-    .back-link:hover {
-      background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
-      color: #0a1520;
-    }
-
-    .message {
-      padding: 15px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-      font-size: 15px;
-      display: none;
-    }
-
-    .message.success {
-      background: rgba(0, 255, 136, 0.2);
-      border: 2px solid #00ff88;
-      color: #00ff88;
-    }
-
-    .message.error {
-      background: rgba(255, 68, 68, 0.2);
-      border: 2px solid #ff4444;
-      color: #ff6666;
-    }
-
-    .loading {
-      display: none;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .loading.active {
-      display: block;
-    }
-
-    .spinner {
-      border: 4px solid rgba(0, 255, 136, 0.3);
-      border-top: 4px solid #00ff88;
-      border-radius: 50%;
-      width: 50px;
-      height: 50px;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 15px;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    @media (max-width: 768px) {
-      .container {
-        padding: 10px;
-      }
-
-      .form-card {
-        padding: 25px;
-      }
-
-      h1 {
-        font-size: 28px;
-      }
-
-      input[type="text"],
-      input[type="number"],
-      select {
-        padding: 12px;
-        font-size: 14px;
-      }
-    }
-  </style>
-</head>
-<body>
-<div id="menu"></div>
-
-<script>
-fetch("/menu.html")
-  .then(r => r.text())
-  .then(html => {
-    document.getElementById("menu").innerHTML = html;
-
-    const hamburger = document.getElementById('hamburger');
-    const drawer = document.getElementById('drawer');
-
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      drawer.classList.toggle('open');
-    });
-  });
-</script>
+{% block content %}
   <div class="container">
-    
-
- 
+    <header>
+      <h1>Comic Upload</h1>
+      <p class="subtitle">Velatron Administration Panel</p>
+    </header>
 
     <div class="message" id="message"></div>
 
     <div class="loading" id="loading">
       <div class="spinner"></div>
-      <p>Procesando archivos...</p>
+      <p>Processing files...</p>
     </div>
 
     <div class="form-card">
       <form id="uploadForm" enctype="multipart/form-data">
         <div class="form-group">
           <label for="comicName">Comic Title *</label>
-          <input 
-            type="text" 
-            id="comicName" 
-            name="comicName" 
-            placeholder="Ej: Nacimiento de un héroe" 
-            required
-          >
-         
+          <input type="text" id="comicName" name="comicName"
+                 placeholder="e.g.: Birth of a hero" required>
         </div>
 
         <div class="form-group">
@@ -328,122 +47,85 @@ fetch("/menu.html")
 
         <div class="form-group">
           <label for="walletAddress">Wallet Address Solana *</label>
-          <input 
-            type="text" 
-            id="walletAddress" 
-            name="walletAddress" 
-            placeholder="Ej: 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU" 
-            pattern="[1-9A-HJ-NP-Za-km-z]{32,44}"
-            required
-          >
-         
+          <input type="text" id="walletAddress" name="walletAddress"
+                 placeholder="Creator wallet address" required>
         </div>
 
-        
-
         <div class="form-group">
-          <label for="coverImage">Cover Image *</label>
+          <label>Cover Image *</label>
           <div class="file-upload">
-            <input 
-              type="file" 
-              id="coverImage" 
-              name="coverImage" 
-              accept="image/avif"
-              required
-            >
             <label for="coverImage" class="file-label">
               <div class="file-label-content">
                 <span class="file-icon">🖼️</span>
-                <span class="file-text">Select cover image</span>
+                <span class="file-text">Click to upload cover image</span>
               </div>
             </label>
-            <div id="coverFileName" class="file-name" style="display: none;"></div>
+            <input type="file" id="coverImage" name="coverImage" accept="image/*" required>
+            <div class="file-name" id="coverFileName" style="display:none;"></div>
           </div>
-         
         </div>
 
         <div class="form-group">
-          <label for="zipFile">ZIP file containing the pages *</label>
+          <label>Comic Pages (ZIP) *</label>
           <div class="file-upload">
-            <input 
-              type="file" 
-              id="zipFile" 
-              name="zipFile" 
-              accept=".zip"
-              required
-            >
             <label for="zipFile" class="file-label">
               <div class="file-label-content">
                 <span class="file-icon">📦</span>
-                <span class="file-text">Select ZIP file</span>
+                <span class="file-text">Click to upload ZIP</span>
               </div>
             </label>
-            <div id="zipFileName" class="file-name" style="display: none;"></div>
+            <input type="file" id="zipFile" name="zipFile" accept=".zip" required>
+            <div class="file-name" id="zipFileName" style="display:none;"></div>
           </div>
-          <p class="help-text">
-            ⚠️ Maximum 22 images. They must be numbered: 1.avif, 2.avif, 3.avif... up to 22.avif (or less)
-          </p>
-          <p class="help-text" style="color: #ff6b6b; margin-top: 5px;">
-            ⚠️ ONLY .avif format - No other formats accepted
-          </p>
         </div>
 
         <button type="submit">Upload Comic</button>
       </form>
     </div>
   </div>
+{% endblock %}
 
+{% block scripts_extra %}
   <script>
-    // Preview de nombres de archivos
-    document.getElementById('coverImage').addEventListener('change', function(e) {
-      const fileName = e.target.files[0]?.name;
-      const fileNameDiv = document.getElementById('coverFileName');
-      if (fileName) {
-        fileNameDiv.textContent = `✓ ${fileName}`;
-        fileNameDiv.style.display = 'block';
-      } else {
-        fileNameDiv.style.display = 'none';
+    document.getElementById('coverImage').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      const label = document.getElementById('coverFileName');
+      if (file) {
+        label.textContent = file.name;
+        label.style.display = 'block';
       }
     });
 
-    document.getElementById('zipFile').addEventListener('change', function(e) {
-      const fileName = e.target.files[0]?.name;
-      const fileNameDiv = document.getElementById('zipFileName');
-      if (fileName) {
-        fileNameDiv.textContent = `✓ ${fileName}`;
-        fileNameDiv.style.display = 'block';
-      } else {
-        fileNameDiv.style.display = 'none';
+    document.getElementById('zipFile').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      const label = document.getElementById('zipFileName');
+      if (file) {
+        label.textContent = file.name;
+        label.style.display = 'block';
       }
     });
 
-    // Manejo del formulario
-    document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+    document.getElementById('uploadForm').addEventListener('submit', async function (e) {
       e.preventDefault();
-      
       const formData = new FormData();
       const loading = document.getElementById('loading');
       const message = document.getElementById('message');
       const submitBtn = this.querySelector('button[type="submit"]');
-      
-      // Obtener datos del formulario
+
       const comicName = document.getElementById('comicName').value.trim();
       const season = document.getElementById('season').value.trim();
       const walletAddress = document.getElementById('walletAddress').value.trim();
       const coverFile = document.getElementById('coverImage').files[0];
       const zipFile = document.getElementById('zipFile').files[0];
-      
-      // Normalizar nombre del cómic para carpeta
+
       const comicFolder = comicName
         .toLowerCase()
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[̀-ͯ]/g, '')
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '');
-      
+
       const folderPath = `comics/${comicFolder}/${season}`;
-      
-      // Preparar FormData
       formData.append('comicName', comicName);
       formData.append('season', season);
       formData.append('walletAddress', walletAddress);
@@ -451,91 +133,38 @@ fetch("/menu.html")
       formData.append('folderPath', folderPath);
       formData.append('coverImage', coverFile);
       formData.append('zipFile', zipFile);
-      
-      console.log('📁 Enviando al servidor:', folderPath);
-      
-      // Mostrar loading
+
       loading.classList.add('active');
       message.style.display = 'none';
       submitBtn.disabled = true;
-      
+
       try {
-        // Enviar al servidor Python Flask
         const response = await fetch('https://velatron.fun/upload', {
           method: 'POST',
           body: formData
         });
-        
         const result = await response.json();
-        
-        // Ocultar loading
         loading.classList.remove('active');
         submitBtn.disabled = false;
-        
-        // Mostrar mensaje
         message.style.display = 'block';
-        
         if (result.success) {
           message.className = 'message success';
           message.textContent = result.message;
-          
-          console.log('✅ Éxito:', result.data);
-           showAlert('success', 'Contribution Sent!', 'cargo');
-          // Limpiar formulario
+          showAlert('success', 'Upload Successful', 'Comic uploaded');
           this.reset();
           document.getElementById('coverFileName').style.display = 'none';
           document.getElementById('zipFileName').style.display = 'none';
-          
-          // Redirigir después de 3 segundos
-          setTimeout(() => {
-            window.location.href = 'index.html';
-          }, 3000);
+          setTimeout(() => { window.location.href = '/'; }, 3000);
         } else {
-          //
-		  message.className = 'message error';
-          //message.textContent = '✗ Error: ' + result.message;
-		  showAlert('error', 'Proces!', result.message);
+          message.className = 'message error';
+          showAlert('error', 'Upload Error', result.message);
         }
-        
       } catch (error) {
         loading.classList.remove('active');
         submitBtn.disabled = false;
-        //message.style.display = 'block';
-       // message.className = 'message error';
-       // message.textContent = '✗ Error de conexión: ' + error.message;
-		showAlert('error', 'Proces!', error.message);
+        showAlert('error', 'Upload Error', error.message);
         console.error('Error:', error);
       }
     });
-	
-	
-	 function showAlert(type, title, message) {
-  Swal.fire({
-    icon: type, // 'error' | 'warning' | 'success' | 'info'
-    title: title,
-    text: message,
-    confirmButtonText: 'Aceptar',
-    backdrop: 'rgba(0, 0, 0, 0.8)',
-    background: 'linear-gradient(135deg, #1a2a3a 0%, #0f1f2f 100%)',
-    color: '#e0e0e0',
-    confirmButtonColor: '#00ff88',
-    customClass: {
-      popup: 'swal-velatron-popup',
-      title: 'swal-velatron-title',
-      confirmButton: 'swal-velatron-button'
-    }
-  });
-}
-
   </script>
-  
-  
-  
-  <script>
-  document.addEventListener("contextmenu", function (e) {
-    e.preventDefault();
-  });
-</script>
-  
-</body>
-</html>
+{% endblock %}

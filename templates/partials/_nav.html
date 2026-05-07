@@ -1,0 +1,56 @@
+<header class="site-header">
+  <a href="/" class="brand">
+    <span class="brand-mark">▲</span>
+    <span class="brand-name">VELATRON</span>
+  </a>
+
+  <nav class="primary-nav">
+    <a href="/#lore" data-anchor="lore">Lore</a>
+    <a href="/#tokenomics" data-anchor="tokenomics">Tokenomics</a>
+    <a href="/#roadmap" data-anchor="roadmap">Roadmap</a>
+    <div class="nav-dropdown">
+      <button class="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        Ecosystem
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <div class="nav-dropdown-menu">
+        <a href="/comic">
+          <span class="nav-dd-icon">📖</span>
+          <span class="nav-dd-text">
+            <span class="nav-dd-title">Comics</span>
+            <span class="nav-dd-sub">Token-gated reader</span>
+          </span>
+        </a>
+        <a href="/music/">
+          <span class="nav-dd-icon">🎧</span>
+          <span class="nav-dd-text">
+            <span class="nav-dd-title">Music</span>
+            <span class="nav-dd-sub">Velatron Beats player</span>
+          </span>
+        </a>
+        <a href="/game/">
+          <span class="nav-dd-icon">🎮</span>
+          <span class="nav-dd-text">
+            <span class="nav-dd-title">Games</span>
+            <span class="nav-dd-sub">Osos &amp; Golpes arcade</span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <a href="/whitepaper">Whitepaper</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="{{ TOKEN.raydium_url }}" target="_blank" rel="noopener" class="btn btn-neon btn-sm nav-buy">Buy VLTN</a>
+    <button id="connectBtn" class="btn btn-ghost btn-sm">Connect</button>
+    <button id="disconnectBtn" class="btn btn-ghost btn-sm" style="display:none;">Disconnect</button>
+    <button id="pay" class="btn btn-ghost btn-sm" style="display:none;" onclick="contributeToVelatron()">Contribute</button>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div id="info" class="hidden-info"></div>

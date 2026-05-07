@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Velatron Whitepaper · {{ TOKEN.symbol }}{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/doc.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="doc-shell">
+  <div class="container">
+    <header class="doc-hero">
+      <span class="eyebrow">// Whitepaper · v1</span>
+      <h1>Velatron <span class="accent">Whitepaper.</span></h1>
+      <p>The vision, mechanics, and direction of Velatron (VLTN) — community-driven on Solana.</p>
+      <div class="doc-meta">
+        <span class="pill pill-neon">{{ TOKEN.symbol }}</span>
+        <span class="pill">⛓ {{ TOKEN.chain }}</span>
+        <span class="pill pill-cyan">🔒 {{ TOKEN.locked_pct }} locked</span>
+        <a class="pill" href="{{ TOKEN.solscan_url }}" target="_blank" rel="noopener">Solscan</a>
+      </div>
+    </header>
+
+    <div class="doc-grid">
+      <aside class="doc-toc">
+        <h4>Contents</h4>
+        <a href="#overview">1. Overview</a>
+        <a href="#vision">2. Vision &amp; mission</a>
+        <a href="#tokenomics">3. Tokenomics</a>
+        <a href="#liquidity">4. Liquidity strategy</a>
+        <a href="#lock">5. Lock &amp; transparency</a>
+        <a href="#utility">6. Utility &amp; PDX Beam</a>
+        <a href="#roadmap">7. Roadmap</a>
+        <a href="#disclaimer">8. Disclaimer</a>
+      </aside>
+
+      <article class="doc-body">
+        <section class="doc-section" id="overview">
+          <h2>1. Overview</h2>
+          <p class="lead">Velatron (VLTN) is a community-driven Solana token combining digital storytelling, music, games, and real-world payments. Beyond a token, Velatron is a comic-book universe with a mythos around the green candle.</p>
+          <p>Built for sustainable long-term growth — not a flash pump. Strong projects are not created overnight; they are built through dedication, perseverance, and the strength of the community.</p>
+        </section>
+
+        <section class="doc-section" id="vision">
+          <h2>2. Vision &amp; mission</h2>
+          <p>Velatron aims to evolve beyond a simple token into a recognizable digital brand. The mission centers on three commitments:</p>
+          <ul>
+            <li><strong>Transparency</strong> — open communication on allocations, locks, and decisions.</li>
+            <li><strong>Credibility</strong> — disciplined execution against the roadmap.</li>
+            <li><strong>Community</strong> — believers, not followers. The Ledger League moves together.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="tokenomics">
+          <h2>3. Tokenomics</h2>
+          <ul>
+            <li><strong>Token Name</strong> — Velatron</li>
+            <li><strong>Symbol</strong> — {{ TOKEN.symbol }}</li>
+            <li><strong>Blockchain</strong> — {{ TOKEN.chain }}</li>
+            <li><strong>Total Supply</strong> — {{ TOKEN.supply_display }} VLTN</li>
+            <li><strong>Tax</strong> — {{ TOKEN.tax }}</li>
+            <li><strong>Launchpad</strong> — {{ TOKEN.launchpad }}</li>
+            <li><strong>Contract</strong> — <span class="mono">{{ TOKEN.contract }}</span></li>
+          </ul>
+
+          <h3>Distribution</h3>
+          <ul>
+            {% for d in DISTRIBUTION %}
+              <li><strong>{{ d.label }}</strong> — {{ d.pct }}% ({{ d.amount }} VLTN). {{ d.blurb }}.</li>
+            {% endfor %}
+          </ul>
+          <p>Velatron was designed with a fixed supply to ensure scarcity and long-term value within the ecosystem.</p>
+        </section>
+
+        <section class="doc-section" id="liquidity">
+          <h2>4. Liquidity strategy</h2>
+          <p>Velatron prioritizes a strong liquidity foundation to support a healthy market environment. Liquidity expansion methods include strategic injections, ecosystem growth, and partnerships with decentralized exchanges.</p>
+          <p>Primary trading pairs:</p>
+          <ul>
+            <li>VLTN / SOL</li>
+            <li>VLTN / USDC</li>
+          </ul>
+          <p><strong>Burn wallet</strong> for sporadic burns: <span class="mono">{{ TOKEN.burn_wallet }}</span></p>
+        </section>
+
+        <section class="doc-section" id="lock">
+          <h2>5. Lock &amp; transparency</h2>
+          <div class="callout">
+            A significant portion of supply is locked to reinforce long-term stability and investor confidence.
+          </div>
+          <ul>
+            <li>Total supply — {{ TOKEN.supply_display }} VLTN</li>
+            <li>Total locked — {{ TOKEN.locked_amount }} VLTN</li>
+            <li>Percentage locked — {{ TOKEN.locked_pct }} of supply</li>
+            <li>Lock service — Streamflow (<a href="{{ TOKEN.streamflow_url }}" target="_blank" rel="noopener" class="text-neon">view contract</a>)</li>
+          </ul>
+          <p><strong>Velatron dev wallet</strong>: <span class="mono">{{ TOKEN.dev_wallet }}</span></p>
+          <p>All wallet activity is fully trackable on-chain via Solscan and Birdeye. Additional tokens will continue to be strategically locked as the project grows.</p>
+        </section>
+
+        <section class="doc-section" id="utility">
+          <h2>6. Utility &amp; PDX Beam alliance</h2>
+          <p>Velatron x PDX Beam is an alliance powering a new era of decentralized shopping. Through this partnership, VLTN holders will be able to buy anything — anytime, anywhere — using crypto (CTC). Real utility, real adoption.</p>
+          <p>Beyond payments, the Velatron ecosystem includes:</p>
+          <ul>
+            <li>Velatron Comics — token-gated paginated reader</li>
+            <li>Velatron Beats — original music and soundtracks</li>
+            <li>Velatron Arcade — HTML5 games tied to lore</li>
+            <li>Future merchandise, animation shorts, and metaverse builds</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="roadmap">
+          <h2>7. Roadmap</h2>
+          {% for p in PHASES %}
+            <h3>Phase {{ p.id }} · {{ p.title }} <span class="chip chip-{{ p.status }}" style="margin-left:8px;">{{ p.status_label }}</span></h3>
+            <ul>
+              {% for item in p["items"] %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+          {% endfor %}
+        </section>
+
+        <section class="doc-section" id="disclaimer">
+          <h2>8. Disclaimer</h2>
+          <div class="callout callout-warn">
+            <p><strong>This is not financial advice.</strong> Velatron is a meme token built for storytelling, fun, and community. Crypto markets are volatile. Do your own research and only allocate what you can afford to lose. Past performance does not predict future returns.</p>
+          </div>
+          <p class="muted">Contact: <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts_extra %}
+  <script src="{{ url_for('static', filename='js/modules/reveal.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/modules/copy.js') }}"></script>
+{% endblock %}
