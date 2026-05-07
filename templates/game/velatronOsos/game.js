@@ -2,7 +2,7 @@
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const hud = document.getElementById("hud");
-
+ 
 /* ---------------- Sistema de Ranking ---------------- */
 // Generar o recuperar ID único del navegador
 function getBrowserId() {
@@ -651,7 +651,7 @@ async function showVictory(finalScore) {
 
 const player = {
   x: 100,
-  y: HEIGHT - 200,
+  y: HEIGHT - 20,
   w: 288,
   h: 288,
   vx: 0,
@@ -665,7 +665,7 @@ const player = {
   walkSpeed: 0.08,
   bobAmount: 8, // Cantidad de movimiento vertical
   sideAmount: 3, // Cantidad de movimiento horizontal
-  baseY: HEIGHT - 200 // Posición Y base
+  baseY: HEIGHT - 120 // Posición Y base
 };
 
 let keys = {};
@@ -690,12 +690,16 @@ function spawnBear(){
   // Variación aleatoria del tamaño (90% a 110% del tamaño base)
   const size = baseSize * (0.9 + Math.random() * 0.2);
   
+  // Calcular multiplicador de velocidad basado en múltiplos de 400 puntos
+  const speedMultiplier = 1 + Math.floor(score / 400) * 0.3; // +30% por cada 400 puntos
+  const baseSpeed = (1 + Math.random() * 1.8) * speedMultiplier;
+  
   bears.push({
     x: Math.random()*(WIDTH - size - 40) + 20,
     y: -size - 40,
     w: size,
     h: size,
-    speed: 1 + Math.random()*1.8,
+    speed: baseSpeed,
     // Propiedades de animación spritesheet para osos galácticos
     animTime: 0,
     currentFrame: 0,
@@ -948,7 +952,7 @@ function update(dt){
 
   // Animación de caminata hacia adelante (siempre activa)
   player.walkCycle += player.walkSpeed;
-  player.baseY = HEIGHT - 450;
+  player.baseY = HEIGHT - 370;
   
   // Movimiento de caminata: bobbing vertical y sway horizontal sutil
   const walkBob = Math.sin(player.walkCycle) * player.bobAmount;

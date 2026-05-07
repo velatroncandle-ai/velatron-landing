@@ -6,7 +6,7 @@
     overflow: hidden;
     touch-action: none;
   }
-
+ 
   body {
     /* Fondo espacial igual que la intro */
     background: linear-gradient(135deg, #000000 0%, #0b1220 30%, #071026 70%, #000000 100%);
