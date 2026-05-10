@@ -1,0 +1,92 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--vltn-border);
+  background: transparent;
+  color: var(--vltn-text);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
+  transition: transform var(--dur-2) var(--ease-out),
+              box-shadow var(--dur-3) var(--ease-out),
+              border-color var(--dur-2) var(--ease-out),
+              background var(--dur-2) var(--ease-out);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--vltn-border-strong);
+  box-shadow: var(--glow-sm);
+}
+
+.btn:active { transform: translateY(0); }
+
+.btn-neon {
+  background: var(--vltn-neon);
+  color: var(--vltn-on-neon);
+  border-color: var(--vltn-neon);
+  box-shadow: 0 0 18px var(--vltn-neon-soft);
+  animation: glow-pulse 2.6s ease-in-out infinite;
+}
+
+.btn-neon:hover {
+  box-shadow: var(--glow-lg);
+  background: #5dff43;
+  border-color: #5dff43;
+}
+
+.btn-cyan {
+  background: var(--vltn-cyan);
+  color: var(--vltn-bg-0);
+  border-color: var(--vltn-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: var(--vltn-border);
+  color: var(--vltn-text);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--vltn-border-strong);
+}
+
+.btn-pill {
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1rem;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-cap);
+  text-transform: uppercase;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  font-size: 1.1rem;
+}
+
+.btn-lg {
+  padding: 1rem 1.6rem;
+  font-size: var(--fs-md);
+}
+
+.btn-sm {
+  padding: 0.5rem 0.85rem;
+  font-size: var(--fs-xs);
+}
+
+.btn-block {
+  width: 100%;
+}

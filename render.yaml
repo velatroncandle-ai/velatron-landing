@@ -7,7 +7,7 @@ services:
     startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 60 --workers 2
     envVars:
       - key: TOKEN_MINT
-        value: 9Z3FmHsMvETwp42RS5U5bQ6HWztorCNgbjzAWRGPpump
+        value: 9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump
       - key: MERCHANT_WALLET
         sync: false
       - key: RPC_URL

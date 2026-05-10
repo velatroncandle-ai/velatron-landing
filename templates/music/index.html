@@ -1,6 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+{% extends "base.html" %}
+
+{% block title %}Velatron Beats – Music for the Market{% endblock %}
+
+{% block head_extra %}
+  <base href="/music/">
   <meta charset="UTF-8" />
   <title>Velatron Beats – Music for the Market</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,7 +49,7 @@
       padding: 0;
     }
 
-    body {
+    body.music-page {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
         "Segoe UI", sans-serif;
       background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
@@ -148,14 +151,14 @@
       }
     }
 
-    main {
+    .music-page main {
       width: 100%;
       max-width: 1000px;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 8rem;
     }
 
-    header {
+    .music-page header:not(.site-header) {
       text-align: center;
       margin-bottom: 2rem;
     }
@@ -182,7 +185,7 @@
       box-shadow: 0 0 12px var(--accent);
     }
 
-    h1 {
+    .music-page h1 {
       margin-top: 1rem;
       font-size: clamp(2rem, 3vw + 1rem, 2.7rem);
       letter-spacing: 0.08em;
@@ -540,10 +543,27 @@
       z-index: 20;
     }
 
+    @media (max-width: 900px) {
+      .bottom-player .volume-wrapper { display: none; }
+    }
+
     @media (max-width: 640px) {
       .bottom-player {
-        padding: 0.6rem 0.7rem;
+        padding: 0.55rem 0.7rem 0.45rem;
+        flex-wrap: wrap;
+        column-gap: 0.6rem;
+        row-gap: 0.4rem;
       }
+      .bottom-player .bp-main { flex: 1 1 60%; order: 1; min-width: 0; }
+      .bottom-player .bp-controls { flex: 0 0 auto; order: 2; gap: 0.35rem; }
+      .bottom-player .progress-wrapper { flex: 1 1 100%; order: 3; min-width: 0; }
+      .bp-label { font-size: 0.6rem; }
+      .bp-title { font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .bp-meta { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    }
+
+    @media (max-width: 380px) {
+      .bp-meta { display: none; }
     }
 
     .bp-main {
@@ -692,7 +712,7 @@
       cursor: pointer;
     }
 
-    footer {
+    .music-page footer:not(.site-footer) {
       margin-top: 2rem;
       text-align: center;
       font-size: 0.7rem;
@@ -700,45 +720,17 @@
       opacity: 0.8;
     }
   </style>
-</head>
+<style>body.music-page{padding-top:64px}</style>
+{% endblock %}
 
-<body>
+{% block body_class %}music-page{% endblock %}
+
+{% block content %}
   <div class="bg-grid"></div>
   <div class="glow"></div>
   <div class="candles-bg"></div>
   <div class="eq-bg"></div>
   
-  <header class="vltn-mini-nav">
-    <a href="/" class="vltn-mini-brand">
-      <span class="vltn-mini-mark">▲</span>
-      <span>VELATRON</span>
-    </a>
-    <nav class="vltn-mini-links">
-      <a href="/">Home</a>
-      <a href="/comic">Comics</a>
-      <a href="/game/">Games</a>
-      <a href="/#tokenomics">Tokenomics</a>
-    </nav>
-  </header>
-  <style>
-    .vltn-mini-nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 20px; height: 56px;
-      background: linear-gradient(180deg, rgba(3, 7, 13, 0.85), rgba(3, 7, 13, 0.4));
-      backdrop-filter: blur(12px) saturate(140%);
-      -webkit-backdrop-filter: blur(12px) saturate(140%);
-      border-bottom: 1px solid rgba(0, 255, 156, 0.12);
-    }
-    .vltn-mini-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 800; letter-spacing: 0.06em; }
-    .vltn-mini-mark { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 6px; background: linear-gradient(135deg, #00ff9c, #3ad6ff); color: #00140c; font-size: 13px; box-shadow: 0 0 14px rgba(0, 255, 156, 0.25); }
-    .vltn-mini-brand span:last-child { background: linear-gradient(90deg, #00ff9c, #3ad6ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 14px; }
-    .vltn-mini-links { display: flex; gap: 4px; }
-    .vltn-mini-links a { padding: 6px 10px; border-radius: 6px; text-decoration: none; color: rgba(229, 231, 235, 0.7); font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s, background 0.2s; }
-    .vltn-mini-links a:hover { color: #00ff9c; background: rgba(0, 255, 156, 0.06); }
-    @media (max-width: 600px) { .vltn-mini-links a { padding: 6px 8px; font-size: 10px; } .vltn-mini-nav { padding: 10px 14px; } }
-    body { padding-top: 56px !important; }
-  </style>
 
   <main>
  
@@ -1548,5 +1540,4 @@
 
     audio.volume = volumeSlider.value;
   </script>
-</body>
-</html>
+{% endblock %}

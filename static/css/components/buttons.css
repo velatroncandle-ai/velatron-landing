@@ -39,8 +39,8 @@
 
 .btn-neon:hover {
   box-shadow: var(--glow-lg);
-  background: #1bff9a;
-  border-color: #1bff9a;
+  background: #5dff43;
+  border-color: #5dff43;
 }
 
 .btn-cyan {

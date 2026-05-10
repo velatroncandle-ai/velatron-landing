@@ -5,7 +5,7 @@
 {% block head_extra %}
   <meta name="description" content="Velatron (VLTN) — the Guardian of the Bullrun. A community-driven Solana token with comics, music, games, and real utility through PDX Beam.">
   <meta property="og:title" content="Velatron — The Guardian of the Bullrun">
-  <meta property="og:description" content="VLTN. Live on Solana. 0% tax, 20.12% locked, 1B supply. Comics, music, games, and real-world utility.">
+  <meta property="og:description" content="VLTN. Live on Solana. 0% tax, 10% locked, 1B supply. Comics, music, games, and real-world utility.">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/landing.css') }}">
 {% endblock %}
 
@@ -20,6 +20,7 @@
   {% include "sections/tokenomics.html" %}
   {% include "sections/how_to_buy.html" %}
   {% include "sections/roadmap.html" %}
+  {% include "sections/banner.html" %}
   {% include "sections/utility.html" %}
   {% include "sections/ecosystem.html" %}
   {% include "sections/collaborations.html" %}

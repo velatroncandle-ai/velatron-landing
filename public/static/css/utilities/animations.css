@@ -1,0 +1,189 @@
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 12px var(--vltn-neon-soft), 0 0 24px rgba(77, 255, 90, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 24px var(--vltn-neon-glow), 0 0 60px rgba(77, 255, 90, 0.25);
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%      { transform: scale(1.4); opacity: 1; }
+}
+
+@keyframes ring-out {
+  0%   { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 24px var(--vltn-neon-soft), 0 0 60px rgba(77, 255, 90, 0.15);
+  }
+  47%, 53% {
+    opacity: 0.94;
+    text-shadow: 0 0 12px var(--vltn-neon-soft);
+  }
+  50% { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(120vh); opacity: 0; }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mesh-shift {
+  0%, 100% {
+    background-position: 0% 0%, 100% 100%, 50% 50%;
+  }
+  50% {
+    background-position: 100% 50%, 0% 0%, 80% 30%;
+  }
+}
+
+@keyframes ticker-flash {
+  0%   { color: var(--vltn-neon); transform: translateY(-4px); }
+  100% { color: var(--vltn-text); transform: translateY(0); }
+}
+
+@keyframes candle-rise {
+  0%   { transform: scaleY(0); opacity: 0; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes border-trace {
+  0% { background-position: 0 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal[data-reveal="fade"] { transform: none; }
+
+.reveal[data-reveal="scale"] {
+  transform: scale(0.94);
+}
+.reveal[data-reveal="scale"].is-visible {
+  transform: scale(1);
+}
+
+.reveal[data-delay="1"] { transition-delay: 80ms; }
+.reveal[data-delay="2"] { transition-delay: 160ms; }
+.reveal[data-delay="3"] { transition-delay: 240ms; }
+.reveal[data-delay="4"] { transition-delay: 320ms; }
+.reveal[data-delay="5"] { transition-delay: 400ms; }
+
+.tilt {
+  transition: transform var(--dur-3) var(--ease-out);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt:hover {
+  transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-4px);
+}
+
+.glow-pulse {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vltn-neon);
+  position: relative;
+  box-shadow: 0 0 8px var(--vltn-neon);
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--vltn-neon);
+  animation: ring-out 1.8s ease-out infinite;
+}
+
+.bg-mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 28rem at 15% 20%, rgba(77, 255, 90, 0.18), transparent 60%),
+    radial-gradient(36rem 26rem at 85% 30%, rgba(58, 214, 255, 0.14), transparent 60%),
+    radial-gradient(50rem 30rem at 50% 100%, rgba(167, 139, 250, 0.10), transparent 60%);
+  background-size: 200% 200%, 200% 200%, 200% 200%;
+  animation: mesh-shift 18s ease-in-out infinite;
+  filter: blur(8px);
+  opacity: 0.9;
+}
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--vltn-neon), transparent);
+  opacity: 0.55;
+  animation: scan-line 6s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(0.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-pulse,
+  .live-dot::after,
+  .bg-mesh,
+  .scanline,
+  .float-y {
+    animation: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

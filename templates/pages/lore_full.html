@@ -8,13 +8,19 @@
 {% endblock %}
 
 {% block content %}
-<main class="doc-shell">
-  <div class="container">
-    <header class="lore-hero">
+<main class="doc-shell lore-shell">
+  <div class="lore-page-hero">
+    <img src="{{ url_for('static', filename='images/velatron-universe.jpg') }}"
+         alt="Velatron and the bullrun guardian dragon overlooking the neon citadel"
+         class="lore-page-img" loading="eager" decoding="async">
+    <div class="lore-page-scrim" aria-hidden="true"></div>
+    <div class="container lore-page-content">
       <span class="eyebrow">// Character Codex</span>
-      <h1 class="section-title">Who is <span class="accent">Velatron?</span></h1>
-      <p class="slogan">{{ SLOGAN }}</p>
-    </header>
+      <h1 class="lore-page-title">Who is <span class="accent">Velatron?</span></h1>
+      <p class="lore-page-slogan">{{ SLOGAN }}</p>
+    </div>
+  </div>
+  <div class="container">
 
     <article class="doc-body" style="margin: 0 auto;">
       <section class="lore-section doc-section">

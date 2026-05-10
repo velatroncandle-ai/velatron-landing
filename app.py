@@ -18,6 +18,7 @@ import config
 import content
 
 app = Flask(__name__)
+app.json.sort_keys = False
 
 BASE_COMIC = os.path.join(app.root_path, "commic")
 STATIC_COMICS_DIR = os.path.join(app.root_path, "static", "comics")
@@ -36,6 +37,7 @@ IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".avif", ".webp")
 def inject_globals():
     return {
         "vltn_public": config.public_config(),
+        "APP_VERSION": config.APP_VERSION,
         "TOKEN": content.tokenomics.TOKEN,
         "DISTRIBUTION": content.tokenomics.DISTRIBUTION,
         "STATS": content.tokenomics.STATS,
@@ -65,8 +67,11 @@ def _scan_static_comics():
     if not os.path.isdir(STATIC_COMICS_DIR):
         return {}
 
+    folders = sorted(os.listdir(STATIC_COMICS_DIR))
+    folders.sort(key=lambda f: (0 if "trailer" in f.lower() else 1, f))
+
     catalog = {}
-    for comic_folder in sorted(os.listdir(STATIC_COMICS_DIR)):
+    for comic_folder in folders:
         comic_path = os.path.join(STATIC_COMICS_DIR, comic_folder)
         if not os.path.isdir(comic_path):
             continue
@@ -284,4 +289,5 @@ def load_template(page):
 
 
 if __name__ == "__main__":
-    app.run(debug=config.FLASK_DEBUG)
+    port = int(os.environ.get("PORT", "5001"))
+    app.run(host="127.0.0.1", port=port, debug=config.FLASK_DEBUG)

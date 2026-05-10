@@ -18,13 +18,16 @@
         <a href="/lore" class="btn btn-ghost">Read full lore →</a>
       </div>
 
-      <figure class="lore-quote reveal" data-reveal="up" data-delay="2">
-        <div class="quote-glow"></div>
-        <blockquote class="card-glass">
-          <span class="quote-mark">“</span>
+      <figure class="lore-visual reveal" data-reveal="up" data-delay="2">
+        <div class="lore-glow" aria-hidden="true"></div>
+        <img src="{{ url_for('static', filename='images/velatron-universe.jpg') }}"
+             alt="Velatron and the bullrun guardian dragon overlooking the neon citadel"
+             class="lore-img" loading="lazy" decoding="async">
+        <figcaption class="lore-slogan">
+          <span class="quote-mark" aria-hidden="true">“</span>
           <p>{{ SLOGAN }}</p>
-          <footer class="mono muted">— Velatron</footer>
-        </blockquote>
+          <span class="lore-slogan-attr mono muted">— Velatron</span>
+        </figcaption>
       </figure>
     </div>
   </div>

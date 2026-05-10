@@ -3,7 +3,7 @@
   padding: var(--space-9) 0 var(--space-6);
   border-top: 1px solid var(--vltn-border);
   background:
-    linear-gradient(180deg, transparent, rgba(0, 255, 156, 0.03)),
+    linear-gradient(180deg, transparent, rgba(77, 255, 90, 0.03)),
     var(--vltn-bg-0);
 }
 

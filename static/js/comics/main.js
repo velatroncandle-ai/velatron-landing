@@ -61,12 +61,13 @@ function renderComicGrid() {
   if (!container) return;
   container.replaceChildren();
 
-  Object.keys(comics).forEach((comicId, index) => {
+  Object.keys(comics).forEach((comicId) => {
     const metadata = comicsMetadata[comicId];
-    const isFirstComic = index === 0;
+    const isTrailer = comicId.toLowerCase().includes('trailer') ||
+                      (metadata.folder || '').toLowerCase().includes('trailer');
 
     const comicDiv = document.createElement('div');
-    comicDiv.className = isFirstComic ? 'comic-item' : 'comic-item locked';
+    comicDiv.className = isTrailer ? 'comic-item' : 'comic-item locked';
     comicDiv.id = `comic-${comicId}`;
     comicDiv.onclick = () => openComic(comicId);
     comicDiv.style.position = 'relative';
@@ -107,12 +108,10 @@ function renderComicGrid() {
     titleDiv.className = 'comic-title';
     titleDiv.textContent = metadata.folder.charAt(0).toUpperCase() + metadata.folder.slice(1);
 
-    if (!isFirstComic) {
-      const lockDiv = document.createElement('div');
-      lockDiv.className = 'lock-icon';
-      lockDiv.textContent = '🔒';
-      comicDiv.appendChild(lockDiv);
-    }
+    const lockDiv = document.createElement('div');
+    lockDiv.className = 'lock-icon';
+    lockDiv.textContent = '🔒';
+    comicDiv.appendChild(lockDiv);
 
     comicDiv.appendChild(statsDiv);
     comicDiv.appendChild(img);
@@ -331,7 +330,7 @@ function openDonateModal() {
       backdrop: 'rgba(0, 0, 0, 0.8)',
       background: 'linear-gradient(135deg, #1a2a3a 0%, #0f1f2f 100%)',
       color: '#e0e0e0',
-      confirmButtonColor: '#00ff88'
+      confirmButtonColor: '#4dff5a'
     }).then((result) => { if (result.isConfirmed) connectPhantom(); });
     return;
   }

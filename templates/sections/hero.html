@@ -36,30 +36,20 @@
     </div>
 
     <div class="hero-visual reveal" data-reveal="scale" data-delay="2">
-      <div class="hero-card card-glass">
-        <div class="hero-card-header">
-          <span class="chip chip-live"><span class="live-dot"></span>VLTN/SOL</span>
-          <span class="mono muted">solana mainnet</span>
+      <figure class="hero-art">
+        <img src="{{ url_for('static', filename='images/velatron-solana.jpg') }}"
+             alt="Velatron forging a Solana sigil amid the matrix code rain"
+             class="hero-art-img" loading="eager" decoding="async">
+        <span class="hero-art-chip">
+          <span class="live-dot"></span>
+          <span class="mono">VLTN/SOL · mainnet</span>
+        </span>
+        <div class="hero-art-strip">
+          <div><span class="muted">Holders</span><strong>5.4K+</strong></div>
+          <div><span class="muted">Locked</span><strong class="text-cyan">{{ TOKEN.locked_pct }}</strong></div>
+          <div><span class="muted">Tax</span><strong class="text-neon">{{ TOKEN.tax }}</strong></div>
         </div>
-        <div class="hero-candles" aria-hidden="true">
-          <span class="candle up h1"></span>
-          <span class="candle dn h2"></span>
-          <span class="candle up h3"></span>
-          <span class="candle up h4"></span>
-          <span class="candle dn h5"></span>
-          <span class="candle up h6"></span>
-          <span class="candle up h7"></span>
-          <span class="candle up h8"></span>
-          <span class="candle up h9"></span>
-          <span class="candle dn h10"></span>
-          <span class="candle up h11"></span>
-          <span class="candle up h12"></span>
-        </div>
-        <div class="hero-card-grid">
-          <div class="badge-stat"><span class="label">Holders</span><span class="value">5.4K+</span></div>
-          <div class="badge-stat"><span class="label">Locked</span><span class="value">{{ TOKEN.locked_pct }}</span></div>
-        </div>
-      </div>
+      </figure>
       <div class="hero-glow float-y" aria-hidden="true"></div>
     </div>
   </div>

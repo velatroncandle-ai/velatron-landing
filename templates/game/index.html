@@ -1,7 +1,9 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
+{% block title %}Velatron Arcade{% endblock %}
+
+{% block head_extra %}
+  <base href="/game/">
   <meta charset="UTF-8" />
   <title>Velatron Arcade</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,7 +22,7 @@
       --grid-offset: 0px;
     }
 
-    body {
+    body.game-page {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #e5e7eb;
       min-height: 100vh;
@@ -80,9 +82,9 @@
     }
 
     .wrapper {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 80px 16px 40px;
+      padding: 24px 16px 40px;
       width: 100%;
       position: relative;
       z-index: 1;
@@ -121,8 +123,8 @@
         0 0 25px rgba(22, 163, 74, 0.25);
     }
 
-    header {
-      max-width: 1100px;
+    .game-page header:not(.site-header) {
+      max-width: 1200px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
@@ -174,7 +176,7 @@
       letter-spacing: 1px;
     }
 
-    nav {
+    .game-page nav:not(.primary-nav) {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -231,11 +233,11 @@
     }
 
     @media (max-width: 720px) {
-      header {
+      .game-page header:not(.site-header) {
         flex-wrap: wrap;
         row-gap: 8px;
       }
-      nav {
+      .game-page nav:not(.primary-nav) {
         width: 100%;
         justify-content: flex-end;
       }
@@ -651,7 +653,7 @@
       text-decoration: underline;
     }
 
-    footer {
+    .game-page footer:not(.site-footer) {
       padding: 20px 16px 10px;
       text-align: center;
       font-size: 11px;
@@ -800,41 +802,14 @@
     }
 
   </style>
-</head>
-<body>
+<style>body.game-page{padding-top:64px}</style>
+{% endblock %}
+
+{% block body_class %}game-page{% endblock %}
+
+{% block content %}
 
 
-  <header class="vltn-mini-nav">
-    <a href="/" class="vltn-mini-brand">
-      <span class="vltn-mini-mark">▲</span>
-      <span>VELATRON</span>
-    </a>
-    <nav class="vltn-mini-links">
-      <a href="/">Home</a>
-      <a href="/comic">Comics</a>
-      <a href="/music/">Music</a>
-      <a href="/#tokenomics">Tokenomics</a>
-    </nav>
-  </header>
-  <style>
-    .vltn-mini-nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 20px; height: 56px;
-      background: linear-gradient(180deg, rgba(3, 7, 13, 0.85), rgba(3, 7, 13, 0.4));
-      backdrop-filter: blur(12px) saturate(140%);
-      -webkit-backdrop-filter: blur(12px) saturate(140%);
-      border-bottom: 1px solid rgba(0, 255, 156, 0.12);
-    }
-    .vltn-mini-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 800; letter-spacing: 0.06em; }
-    .vltn-mini-mark { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 6px; background: linear-gradient(135deg, #00ff9c, #3ad6ff); color: #00140c; font-size: 13px; box-shadow: 0 0 14px rgba(0, 255, 156, 0.25); }
-    .vltn-mini-brand span:last-child { background: linear-gradient(90deg, #00ff9c, #3ad6ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 14px; }
-    .vltn-mini-links { display: flex; gap: 4px; }
-    .vltn-mini-links a { padding: 6px 10px; border-radius: 6px; text-decoration: none; color: rgba(229, 231, 235, 0.7); font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s, background 0.2s; }
-    .vltn-mini-links a:hover { color: #00ff9c; background: rgba(0, 255, 156, 0.06); }
-    @media (max-width: 600px) { .vltn-mini-links a { padding: 6px 8px; font-size: 10px; } .vltn-mini-nav { padding: 10px 14px; } }
-    body { padding-top: 56px !important; }
-  </style>
 
   <div class="wrapper">
     <section class="hero">
@@ -1051,5 +1026,4 @@
 
     updateSoundToggleUI();
   </script>
-</body>
-</html>
+{% endblock %}

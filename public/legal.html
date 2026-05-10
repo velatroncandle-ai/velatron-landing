@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal &amp; Disclaimer · Velatron</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/images/vltn-favicon.png">
+  <link rel="apple-touch-icon" href="/static/images/vltn-logo-256.png">
+  <meta property="og:image" content="/static/images/velatron-banner.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="426">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/static/images/velatron-banner.jpg">
+  <meta name="theme-color" content="#050b14">
+  <script>window.VLTN = {"merchantWallet": "75kYPrYW8H8VMMdFyLMoBkzFxa4mKKiCQjNNY1arqBZM", "rpcUrl": "https://solana-mainnet.g.alchemy.com/v2/KH_CbC8_e0Tp_HOjeUZpb", "tokenMint": "9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump"};</script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.6/lib/index.iife.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css?v=1778444561">
+  
+  <link rel="stylesheet" href="/static/css/pages/doc.css">
+
+</head>
+<body class="">
+  
+    <header class="site-header">
+  <a href="/" class="brand">
+    <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="36" height="36" decoding="async">
+    <span class="brand-name">VELATRON</span>
+  </a>
+
+  <nav class="primary-nav">
+    <a href="/#lore" data-anchor="lore">Lore</a>
+    <a href="/#tokenomics" data-anchor="tokenomics">Tokenomics</a>
+    <a href="/#roadmap" data-anchor="roadmap">Roadmap</a>
+    <div class="nav-dropdown">
+      <button class="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        Ecosystem
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <div class="nav-dropdown-menu">
+        <a href="/comic">
+          <span class="nav-dd-icon">📖</span>
+          <span class="nav-dd-text">
+            <span class="nav-dd-title">Comics</span>
+            <span class="nav-dd-sub">Token-gated reader</span>
+          </span>
+        </a>
+        <a href="/music/">
+          <span class="nav-dd-icon">🎧</span>
+          <span class="nav-dd-text">
+            <span class="nav-dd-title">Music</span>
+            <span class="nav-dd-sub">Velatron Beats player</span>
+          </span>
+        </a>
+        <a href="/game/">
+          <span class="nav-dd-icon">🎮</span>
+          <span class="nav-dd-text">
+            <span class="nav-dd-title">Games</span>
+            <span class="nav-dd-sub">Osos &amp; Golpes arcade</span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <a href="/whitepaper">Whitepaper</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener" class="btn btn-neon btn-sm nav-buy">Buy VLTN</a>
+    <button id="connectBtn" class="btn btn-ghost btn-sm">Connect</button>
+    <button id="disconnectBtn" class="btn btn-ghost btn-sm" style="display:none;">Disconnect</button>
+    <button id="pay" class="btn btn-ghost btn-sm" style="display:none;" onclick="contributeToVelatron()">Contribute</button>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div id="info" class="hidden-info"></div>
+    <aside class="drawer" id="drawer">
+  <a href="/#lore">Lore</a>
+  <a href="/#tokenomics">Tokenomics</a>
+  <a href="/#roadmap">Roadmap</a>
+  <a href="/#ecosystem">Ecosystem</a>
+  <a href="/whitepaper">Whitepaper</a>
+  <div class="drawer-divider"></div>
+  <a href="/comic">Comics</a>
+  <a href="/music/">Music</a>
+  <a href="/game/">Game</a>
+  <div class="drawer-divider"></div>
+  <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener" class="btn btn-neon btn-block">Buy VLTN</a>
+</aside>
+  
+
+  
+<main class="doc-shell">
+  <div class="container container-narrow">
+    <header class="doc-hero">
+      <span class="eyebrow">// Legal</span>
+      <h1>Disclaimer &amp; <span class="accent">terms.</span></h1>
+      <p>Read this before using the site or interacting with the VLTN token.</p>
+    </header>
+
+    <article class="doc-body" style="margin: 0 auto;">
+      <div class="callout callout-warn">
+        <p><strong>This is not financial advice.</strong> Velatron is a meme token project built for storytelling, fun, and community engagement. Nothing on this site constitutes investment, legal, or tax advice.</p>
+      </div>
+
+      <ul class="legal-list" style="margin-top: var(--space-6);">
+        <li><strong>Volatility</strong>. Cryptocurrency markets are highly volatile. The value of VLTN can rise and fall sharply. You may lose some or all of the funds you commit. Only allocate what you can afford to lose.</li>
+        <li><strong>No guarantees</strong>. Roadmap items, listing targets, and partnership references are aspirational. They depend on community, market, and regulatory conditions and may change without notice.</li>
+        <li><strong>Self-custody</strong>. Velatron is a non-custodial project. You are responsible for your own wallets, seed phrases, and transactions. The project cannot recover lost wallets or reverse on-chain transactions.</li>
+        <li><strong>Verify the contract</strong>. The official VLTN contract is <span class="mono">9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump</span>. Always verify before swapping. Phishing tokens with similar names may exist.</li>
+        <li><strong>Third-party tools</strong>. Phantom, Raydium, DEX Screener, Solscan, Birdeye, Streamflow, Pump.fun and other linked services are independent third parties. Velatron is not responsible for their operation, downtime, or security.</li>
+        <li><strong>Jurisdiction</strong>. The site is provided "as is." Use is restricted in jurisdictions where it is unlawful. You are responsible for complying with the laws and regulations applicable to you.</li>
+        <li><strong>Tax</strong>. You are solely responsible for any tax obligations from holding, swapping, or transferring VLTN. Consult a qualified professional in your jurisdiction.</li>
+        <li><strong>No solicitation</strong>. Nothing on this site is an offer or solicitation to buy or sell securities or any financial instrument.</li>
+      </ul>
+
+      <p style="margin-top: var(--space-6);" class="muted">Questions about this notice? Contact <a href="mailto:contact@velatrontoken.com" class="text-neon">contact@velatrontoken.com</a>.</p>
+
+      <p class="muted">&copy; 2026 Velatron. All rights reserved.</p>
+    </article>
+  </div>
+</main>
+
+
+  
+    <footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="40" height="40" decoding="async">
+          <span class="brand-name">VELATRON</span>
+        </div>
+        <p class="muted footer-tag">Velatron (VLTN) — born in the blockchain core, forged for the green candle. Live on Solana since February 2026.</p>
+        <button class="copy-pill mono" data-copy="9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" type="button">
+          <span class="copy-text">9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump</span>
+          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Project</h4>
+        <a href="/#lore">Lore</a>
+        <a href="/#tokenomics">Tokenomics</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/whitepaper">Whitepaper</a>
+        <a href="/lore">Full Lore</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Ecosystem</h4>
+        <a href="/comic">Comics</a>
+        <a href="/music/">Music</a>
+        <a href="/game/">Games</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Trade</h4>
+        <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener">Raydium</a>
+        <a href="https://dexscreener.com/solana/br9ftpz3mmvzcpaacqcjqjxgvbmitntdb31odyq7paje" target="_blank" rel="noopener">DEX Screener</a>
+        <a href="https://solscan.io/token/9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener">Solscan</a>
+        <a href="https://birdeye.so/token/9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump?chain=solana" target="_blank" rel="noopener">Birdeye</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Community</h4>
+        
+          <a href="https://x.com/VelatronCrypto" target="_blank" rel="noopener">X / Twitter</a>
+        
+          <a href="https://t.me/velatron5B" target="_blank" rel="noopener">Telegram</a>
+        
+          <a href="https://tiktok.com/@xyourmeme" target="_blank" rel="noopener">TikTok</a>
+        
+          <a href="https://facebook.com/people/Velatron-Crypto/" target="_blank" rel="noopener">Facebook</a>
+        
+        <a href="mailto:contact@velatrontoken.com">contact@velatrontoken.com</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="muted">&copy; 2026 Velatron. All rights reserved.</span>
+      <a href="/legal" class="muted">Legal &amp; Disclaimer</a>
+    </div>
+  </div>
+</footer>
+  
+
+  <script src="/static/js/modules/swal-theme.js?v=1778444561"></script>
+  <script src="/static/js/wallet/phantom.js?v=1778444561"></script>
+  <script src="/static/js/modules/nav.js?v=1778444561"></script>
+  <script src="/static/js/main.js?v=1778444561"></script>
+  
+</body>
+</html>

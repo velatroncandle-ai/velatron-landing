@@ -56,7 +56,7 @@ async function connectPhantom() {
       backdrop: 'rgba(0, 0, 0, 0.8)',
       background: 'linear-gradient(135deg, #1a2a3a 0%, #0f1f2f 100%)',
       color: '#e0e0e0',
-      confirmButtonColor: '#00ff88'
+      confirmButtonColor: '#4dff5a'
     }).then((result) => {
       if (result.isConfirmed) window.open('https://phantom.app', '_blank');
     });
@@ -142,8 +142,6 @@ async function checkAutoConnect() {
 }
 
 const KNOWN_VLTN_MINTS = [
-  "9Z3FmHsMvETwp42RS5U5bQ6HWztorCNgbjzAWRGPpump",
-  "4mDpYBSB5gyUz4cq9eeaRpymYZuYh5pqfYfHjj2bpump",
   "9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump"
 ];
 
@@ -151,20 +149,29 @@ async function checkTokenBalance() {
   if (!walletPublicKey) return;
   try {
     const TOKEN_PROGRAM_ID = new solanaWeb3.PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
-    const allTokens = await connection.getParsedTokenAccountsByOwner(
-      walletPublicKey,
-      { programId: TOKEN_PROGRAM_ID }
-    );
+    const TOKEN_2022_PROGRAM_ID = new solanaWeb3.PublicKey("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+
+    const [splTokens, t22Tokens] = await Promise.all([
+      connection.getParsedTokenAccountsByOwner(walletPublicKey, { programId: TOKEN_PROGRAM_ID }),
+      connection.getParsedTokenAccountsByOwner(walletPublicKey, { programId: TOKEN_2022_PROGRAM_ID }).catch(() => ({ value: [] }))
+    ]);
 
     const wallet = walletPublicKey.toString();
-    const allMints = allTokens.value.map(t => ({
+    const splMints = splTokens.value.map(t => ({
       mint: t.account.data.parsed.info.mint,
-      amount: t.account.data.parsed.info.tokenAmount.uiAmount || 0
+      amount: t.account.data.parsed.info.tokenAmount.uiAmount || 0,
+      program: "spl"
     }));
+    const t22Mints = t22Tokens.value.map(t => ({
+      mint: t.account.data.parsed.info.mint,
+      amount: t.account.data.parsed.info.tokenAmount.uiAmount || 0,
+      program: "token-2022"
+    }));
+    const allMints = [...splMints, ...t22Mints];
 
     console.log(`[VLTN] Wallet: ${wallet}`);
     console.log(`[VLTN] Configured mint: ${TOKEN_MINT}`);
-    console.log(`[VLTN] Total token accounts: ${allTokens.value.length}`);
+    console.log(`[VLTN] SPL token accounts: ${splTokens.value.length}, Token-2022: ${t22Tokens.value.length}`);
     if (allMints.length) {
       console.log("[VLTN] Token holdings:", allMints);
       const pumpMints = allMints.filter(t => t.mint.endsWith("pump"));
@@ -180,26 +187,42 @@ async function checkTokenBalance() {
     }
 
     if (matched) {
-      console.log(`[VLTN] ✅ Holder verified — ${matched.amount} VLTN at ${matched.mint}`);
+      console.log(`[VLTN] ✅ Holder verified — ${matched.amount} VLTN at ${matched.mint} (${matched.program})`);
       if (typeof desb === "function") await desb();
       return;
     }
 
+    const exactInList = allMints.find(t => t.mint === TOKEN_MINT);
+    if (exactInList) {
+      console.warn(`[VLTN] ⚠ Mint matches but amount is ${exactInList.amount} (must be > 0)`);
+    }
+
     console.log("[VLTN] ❌ No matching VLTN balance found");
+
+    const pumpRows = allMints
+      .filter(t => t.mint.endsWith("pump") && t.amount > 0)
+      .map(t => `<tr><td style="font-family:monospace;font-size:11px;color:#7aa0b8;padding:4px 8px;text-align:left;">${t.mint.slice(0, 8)}…${t.mint.slice(-6)}</td><td style="font-family:monospace;color:#4dff5a;padding:4px 8px;text-align:right;">${Number(t.amount).toLocaleString()}</td></tr>`)
+      .join("");
+
+    const diagBlock = pumpRows
+      ? `<details style="margin-top:14px;text-align:left;"><summary style="cursor:pointer;color:#3ad6ff;font-size:13px;">Show pump tokens in your wallet</summary><table style="width:100%;margin-top:10px;border-collapse:collapse;background:rgba(0,0,0,0.3);border-radius:8px;overflow:hidden;">${pumpRows}</table><p style="font-size:11px;color:#7aa0b8;margin-top:8px;">If one of these IS your VLTN, share it with the team.</p></details>`
+      : `<p style="font-size:12px;color:#7aa0b8;margin-top:10px;">Wallet: ${wallet.slice(0,4)}…${wallet.slice(-4)} · ${allMints.length} SPL token(s)</p>`;
+
     Swal.fire({
+      title: "VLTN not detected",
       html: `
-        <p style="margin-bottom:10px;">❌ You don’t have Velatron, get it here</p>
-        <a href="https://dexscreener.com/solana/26m5m3nwgake4zavkd3zetys5hjwdxe6xbwpdtslhy1o" target="_blank">
-          <img src="/static/images/dex.png" alt="Velatron/SOL"
-               style="width:60%; height:auto; border-radius:6px; object-fit:contain;">
-        </a>`,
+        <p style="margin-bottom:10px;">We couldn't find Velatron at the configured contract:</p>
+        <p style="font-family:monospace;font-size:11px;color:#4dff5a;word-break:break-all;background:rgba(77,255,90,0.06);padding:8px;border-radius:6px;">${TOKEN_MINT}</p>
+        <a href="https://dexscreener.com/solana/26m5m3nwgake4zavkd3zetys5hjwdxe6xbwpdtslhy1o" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;padding:10px 18px;background:#4dff5a;color:#0a1f08;border-radius:8px;font-weight:700;text-decoration:none;">Get VLTN on DEX Screener →</a>
+        ${diagBlock}`,
       icon: "warning",
-      timer: 40000,
       showConfirmButton: true,
+      confirmButtonText: "OK",
       backdrop: "rgba(0, 0, 0, 0.8)",
       background: "linear-gradient(135deg, #1a2a3a 0%, #0f1f2f 100%)",
       color: "#e0e0e0",
-      confirmButtonColor: "#00ff88",
+      confirmButtonColor: "#4dff5a",
+      width: 500,
       customClass: {
         popup: "swal-velatron-popup",
         title: "swal-velatron-title",
@@ -226,13 +249,13 @@ async function contributeToVelatron() {
       html: `
         <p style="margin-bottom:15px;">Enter the amount of SOL you want to contribute</p>
         ${solPriceUSD > 0 ? `<p style="font-size:12px;color:#888;margin-bottom:10px;">1 SOL ≈ $${solPriceUSD.toFixed(2)} USD</p>` : ''}
-        <div id="usdConversion" style="color:#00ff88;font-size:14px;margin-top:10px;min-height:20px;"></div>`,
+        <div id="usdConversion" style="color:#4dff5a;font-size:14px;margin-top:10px;min-height:20px;"></div>`,
       input: 'number', inputValue: 0.008,
       inputAttributes: { min: '0.001', step: '0.001', placeholder: 'Amount in SOL', id: 'solInput' },
       showCancelButton: true, confirmButtonText: 'Continue', cancelButtonText: 'Cancel',
       backdrop: 'rgba(0, 0, 0, 0.8)',
       background: 'linear-gradient(135deg, #1a2a3a 0%, #0f1f2f 100%)',
-      color: '#e0e0e0', confirmButtonColor: '#00ff88',
+      color: '#e0e0e0', confirmButtonColor: '#4dff5a',
       didOpen: () => {
         const input = document.getElementById('solInput');
         const usdDiv = document.getElementById('usdConversion');
@@ -272,14 +295,14 @@ async function contributeToVelatron() {
       title: 'Confirm Contribution',
       html: `
         <p>You are about to contribute:</p>
-        <p><strong style="color:#00ff88;font-size:24px;">${montoSOL} SOL</strong></p>
+        <p><strong style="color:#4dff5a;font-size:24px;">${montoSOL} SOL</strong></p>
         ${usdAmount ? `<p style="color:#888;font-size:16px;">≈ $${usdAmount} USD</p>` : ''}
         <p style="font-size:12px;margin-top:10px;color:#888;">Plus network fees (~0.000005 SOL)</p>`,
       icon: 'question', showCancelButton: true,
       confirmButtonText: 'Send', cancelButtonText: 'Cancel',
       backdrop: 'rgba(0, 0, 0, 0.8)',
       background: 'linear-gradient(135deg, #1a2a3a 0%, #0f1f2f 100%)',
-      color: '#e0e0e0', confirmButtonColor: '#00ff88',
+      color: '#e0e0e0', confirmButtonColor: '#4dff5a',
       customClass: { popup: 'swal-velatron-popup', title: 'swal-velatron-title', confirmButton: 'swal-velatron-button' }
     });
 
@@ -320,13 +343,13 @@ async function donateToCreator() {
       html: `
         <p style="margin-bottom:15px;">How much SOL do you want to donate to this comic's creator?</p>
         ${solPriceUSD > 0 ? `<p style="font-size:12px;color:#888;margin-bottom:10px;">1 SOL ≈ $${solPriceUSD.toFixed(2)} USD</p>` : ''}
-        <div id="usdConversion" style="color:#00ff88;font-size:14px;margin-top:10px;min-height:20px;"></div>`,
+        <div id="usdConversion" style="color:#4dff5a;font-size:14px;margin-top:10px;min-height:20px;"></div>`,
       input: 'number', inputValue: 0.01,
       inputAttributes: { min: '0.001', step: '0.001', placeholder: 'Amount in SOL', id: 'solInput' },
       showCancelButton: true, confirmButtonText: 'Continue', cancelButtonText: 'Cancel',
       backdrop: 'rgba(0, 0, 0, 0.8)',
       background: 'linear-gradient(135deg, #1a2a3a 0%, #0f1f2f 100%)',
-      color: '#e0e0e0', confirmButtonColor: '#00ff88',
+      color: '#e0e0e0', confirmButtonColor: '#4dff5a',
       didOpen: () => {
         const input = document.getElementById('solInput');
         const usdDiv = document.getElementById('usdConversion');
@@ -366,14 +389,14 @@ async function donateToCreator() {
       title: 'Confirm Donation',
       html: `
         <p>You will donate to the creator:</p>
-        <p><strong style="color:#00ff88;font-size:24px;">${montoSOL} SOL</strong></p>
+        <p><strong style="color:#4dff5a;font-size:24px;">${montoSOL} SOL</strong></p>
         ${usdAmount ? `<p style="color:#888;font-size:16px;">≈ $${usdAmount} USD</p>` : ''}
         <p style="font-size:12px;margin-top:10px;color:#888;">Plus network fee (~0.000005 SOL)</p>`,
       icon: 'question', showCancelButton: true,
       confirmButtonText: 'Send', cancelButtonText: 'Cancel',
       backdrop: 'rgba(0, 0, 0, 0.8)',
       background: 'linear-gradient(135deg, #1a2a3a 0%, #0f1f2f 100%)',
-      color: '#e0e0e0', confirmButtonColor: '#00ff88',
+      color: '#e0e0e0', confirmButtonColor: '#4dff5a',
       customClass: { popup: 'swal-velatron-popup', title: 'swal-velatron-title', confirmButton: 'swal-velatron-button' }
     });
 

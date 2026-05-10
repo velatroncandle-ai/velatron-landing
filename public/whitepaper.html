@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velatron Whitepaper · VLTN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/images/vltn-favicon.png">
+  <link rel="apple-touch-icon" href="/static/images/vltn-logo-256.png">
+  <meta property="og:image" content="/static/images/velatron-banner.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="426">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/static/images/velatron-banner.jpg">
+  <meta name="theme-color" content="#050b14">
+  <script>window.VLTN = {"merchantWallet": "75kYPrYW8H8VMMdFyLMoBkzFxa4mKKiCQjNNY1arqBZM", "rpcUrl": "https://solana-mainnet.g.alchemy.com/v2/KH_CbC8_e0Tp_HOjeUZpb", "tokenMint": "9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump"};</script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.6/lib/index.iife.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css?v=1778444561">
+  
+  <link rel="stylesheet" href="/static/css/pages/doc.css">
+
+</head>
+<body class="">
+  
+    <header class="site-header">
+  <a href="/" class="brand">
+    <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="36" height="36" decoding="async">
+    <span class="brand-name">VELATRON</span>
+  </a>
+
+  <nav class="primary-nav">
+    <a href="/#lore" data-anchor="lore">Lore</a>
+    <a href="/#tokenomics" data-anchor="tokenomics">Tokenomics</a>
+    <a href="/#roadmap" data-anchor="roadmap">Roadmap</a>
+    <div class="nav-dropdown">
+      <button class="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        Ecosystem
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <div class="nav-dropdown-menu">
+        <a href="/comic">
+          <span class="nav-dd-icon">📖</span>
+          <span class="nav-dd-text">
+            <span class="nav-dd-title">Comics</span>
+            <span class="nav-dd-sub">Token-gated reader</span>
+          </span>
+        </a>
+        <a href="/music/">
+          <span class="nav-dd-icon">🎧</span>
+          <span class="nav-dd-text">
+            <span class="nav-dd-title">Music</span>
+            <span class="nav-dd-sub">Velatron Beats player</span>
+          </span>
+        </a>
+        <a href="/game/">
+          <span class="nav-dd-icon">🎮</span>
+          <span class="nav-dd-text">
+            <span class="nav-dd-title">Games</span>
+            <span class="nav-dd-sub">Osos &amp; Golpes arcade</span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <a href="/whitepaper">Whitepaper</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener" class="btn btn-neon btn-sm nav-buy">Buy VLTN</a>
+    <button id="connectBtn" class="btn btn-ghost btn-sm">Connect</button>
+    <button id="disconnectBtn" class="btn btn-ghost btn-sm" style="display:none;">Disconnect</button>
+    <button id="pay" class="btn btn-ghost btn-sm" style="display:none;" onclick="contributeToVelatron()">Contribute</button>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div id="info" class="hidden-info"></div>
+    <aside class="drawer" id="drawer">
+  <a href="/#lore">Lore</a>
+  <a href="/#tokenomics">Tokenomics</a>
+  <a href="/#roadmap">Roadmap</a>
+  <a href="/#ecosystem">Ecosystem</a>
+  <a href="/whitepaper">Whitepaper</a>
+  <div class="drawer-divider"></div>
+  <a href="/comic">Comics</a>
+  <a href="/music/">Music</a>
+  <a href="/game/">Game</a>
+  <div class="drawer-divider"></div>
+  <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener" class="btn btn-neon btn-block">Buy VLTN</a>
+</aside>
+  
+
+  
+<main class="doc-shell">
+  <div class="container">
+    <header class="doc-hero">
+      <span class="eyebrow">// Whitepaper · v1</span>
+      <h1>Velatron <span class="accent">Whitepaper.</span></h1>
+      <p>The vision, mechanics, and direction of Velatron (VLTN) — community-driven on Solana.</p>
+      <div class="doc-meta">
+        <span class="pill pill-neon">VLTN</span>
+        <span class="pill">⛓ Solana</span>
+        <span class="pill pill-cyan">🔒 10% locked</span>
+        <a class="pill" href="https://solscan.io/token/9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener">Solscan</a>
+      </div>
+    </header>
+
+    <div class="doc-grid">
+      <aside class="doc-toc">
+        <h4>Contents</h4>
+        <a href="#overview">1. Overview</a>
+        <a href="#vision">2. Vision &amp; mission</a>
+        <a href="#tokenomics">3. Tokenomics</a>
+        <a href="#liquidity">4. Liquidity strategy</a>
+        <a href="#lock">5. Lock &amp; transparency</a>
+        <a href="#utility">6. Utility &amp; PDX Beam</a>
+        <a href="#roadmap">7. Roadmap</a>
+        <a href="#disclaimer">8. Disclaimer</a>
+      </aside>
+
+      <article class="doc-body">
+        <section class="doc-section" id="overview">
+          <h2>1. Overview</h2>
+          <p class="lead">Velatron (VLTN) is a community-driven Solana token combining digital storytelling, music, games, and real-world payments. Beyond a token, Velatron is a comic-book universe with a mythos around the green candle.</p>
+          <p>Built for sustainable long-term growth — not a flash pump. Strong projects are not created overnight; they are built through dedication, perseverance, and the strength of the community.</p>
+        </section>
+
+        <section class="doc-section" id="vision">
+          <h2>2. Vision &amp; mission</h2>
+          <p>Velatron aims to evolve beyond a simple token into a recognizable digital brand. The mission centers on three commitments:</p>
+          <ul>
+            <li><strong>Transparency</strong> — open communication on allocations, locks, and decisions.</li>
+            <li><strong>Credibility</strong> — disciplined execution against the roadmap.</li>
+            <li><strong>Community</strong> — believers, not followers. The Ledger League moves together.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="tokenomics">
+          <h2>3. Tokenomics</h2>
+          <ul>
+            <li><strong>Token Name</strong> — Velatron</li>
+            <li><strong>Symbol</strong> — VLTN</li>
+            <li><strong>Blockchain</strong> — Solana</li>
+            <li><strong>Total Supply</strong> — 1,000,000,000 VLTN</li>
+            <li><strong>Tax</strong> — 0%</li>
+            <li><strong>Launchpad</strong> — Pump.fun</li>
+            <li><strong>Contract</strong> — <span class="mono">9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump</span></li>
+          </ul>
+
+          <h3>Distribution</h3>
+          <ul>
+            
+              <li><strong>Liquidity Pool</strong> — 40% (400,000,000 VLTN). Trading stability, sustainable growth.</li>
+            
+              <li><strong>Community &amp; Ecosystem</strong> — 35% (350,000,000 VLTN). Rewards, partnerships, expansion.</li>
+            
+              <li><strong>Marketing &amp; Growth</strong> — 15% (150,000,000 VLTN). Campaigns, influencers, brand.</li>
+            
+              <li><strong>Development &amp; Operations</strong> — 10% (100,000,000 VLTN). Infrastructure, future builds.</li>
+            
+          </ul>
+          <p>Velatron was designed with a fixed supply to ensure scarcity and long-term value within the ecosystem.</p>
+        </section>
+
+        <section class="doc-section" id="liquidity">
+          <h2>4. Liquidity strategy</h2>
+          <p>Velatron prioritizes a strong liquidity foundation to support a healthy market environment. Liquidity expansion methods include strategic injections, ecosystem growth, and partnerships with decentralized exchanges.</p>
+          <p>Primary trading pairs:</p>
+          <ul>
+            <li>VLTN / SOL</li>
+            <li>VLTN / USDC</li>
+          </ul>
+          <p><strong>Burn wallet</strong> for sporadic burns: <span class="mono">39eGpD2GwCM6eyvx8o1xtZ8YKNAVc5biv7gcvk8yPMrd</span></p>
+        </section>
+
+        <section class="doc-section" id="lock">
+          <h2>5. Lock &amp; transparency</h2>
+          <div class="callout">
+            A significant portion of supply is locked to reinforce long-term stability and investor confidence.
+          </div>
+          <ul>
+            <li>Total supply — 1,000,000,000 VLTN</li>
+            <li>Total locked — 100,000,000 VLTN</li>
+            <li>Percentage locked — 10% of supply</li>
+            <li>Lock service — Streamflow (<a href="https://app.streamflow.finance/contract/solana/mainnet/3Zohjg1BL1BqEqJVoxdjB1aTyfYV2QB7y6tcswXxjSmx?new=" target="_blank" rel="noopener" class="text-neon">view contract</a>)</li>
+          </ul>
+          <p><strong>Velatron dev wallet</strong>: <span class="mono">AKZiBrfJWbtU1ppiyP7i5iQWHksaSMfuc7eJtLmpm69E</span></p>
+          <p>All wallet activity is fully trackable on-chain via Solscan and Birdeye. Additional tokens will continue to be strategically locked as the project grows.</p>
+        </section>
+
+        <section class="doc-section" id="utility">
+          <h2>6. Utility &amp; PDX Beam alliance</h2>
+          <p>Velatron x PDX Beam is an alliance powering a new era of decentralized shopping. Through this partnership, VLTN holders will be able to buy anything — anytime, anywhere — using crypto (CTC). Real utility, real adoption.</p>
+          <p>Beyond payments, the Velatron ecosystem includes:</p>
+          <ul>
+            <li>Velatron Comics — token-gated paginated reader</li>
+            <li>Velatron Beats — original music and soundtracks</li>
+            <li>Velatron Arcade — HTML5 games tied to lore</li>
+            <li>Future merchandise, animation shorts, and metaverse builds</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="roadmap">
+          <h2>7. Roadmap</h2>
+          
+            <h3>Phase 1 · Launch <span class="chip chip-done" style="margin-left:8px;">Live</span></h3>
+            <ul>
+              <li>Deploy token on Pump.fun</li><li>Activate wallets and anti-bot protection</li><li>First wave of holders and content</li><li>DEX Screener listing</li>
+            </ul>
+          
+            <h3>Phase 2 · Awareness <span class="chip chip-live" style="margin-left:8px;">In Progress</span></h3>
+            <ul>
+              <li>Meme campaign and reels</li><li>Influencer partnerships</li><li>Influencer ambassador program</li><li>First community rewards</li><li>Velatron merchandise</li><li>Velatron Bot utility</li>
+            </ul>
+          
+            <h3>Phase 3 · Expansion <span class="chip chip-next" style="margin-left:8px;">Next</span></h3>
+            <ul>
+              <li>Aggregator listings (Birdeye, Gecko, CMC)</li><li>Exchange listings</li><li>Telegram bots &amp; NFT integration</li><li>Real video game</li><li>Merchandise brand</li><li>Staking design</li>
+            </ul>
+          
+            <h3>Phase 4 · Velatron Universe <span class="chip chip-planned" style="margin-left:8px;">Vision</span></h3>
+            <ul>
+              <li>PDX Beam integration</li><li>Animal protection initiative</li><li>Web comics platform</li><li>Short animated videos</li><li>Merch, collabs, and events</li><li>Real metaverse build</li>
+            </ul>
+          
+        </section>
+
+        <section class="doc-section" id="disclaimer">
+          <h2>8. Disclaimer</h2>
+          <div class="callout callout-warn">
+            <p><strong>This is not financial advice.</strong> Velatron is a meme token built for storytelling, fun, and community. Crypto markets are volatile. Do your own research and only allocate what you can afford to lose. Past performance does not predict future returns.</p>
+          </div>
+          <p class="muted">Contact: <a href="mailto:contact@velatrontoken.com">contact@velatrontoken.com</a></p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+
+
+  
+    <footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="40" height="40" decoding="async">
+          <span class="brand-name">VELATRON</span>
+        </div>
+        <p class="muted footer-tag">Velatron (VLTN) — born in the blockchain core, forged for the green candle. Live on Solana since February 2026.</p>
+        <button class="copy-pill mono" data-copy="9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" type="button">
+          <span class="copy-text">9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump</span>
+          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Project</h4>
+        <a href="/#lore">Lore</a>
+        <a href="/#tokenomics">Tokenomics</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/whitepaper">Whitepaper</a>
+        <a href="/lore">Full Lore</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Ecosystem</h4>
+        <a href="/comic">Comics</a>
+        <a href="/music/">Music</a>
+        <a href="/game/">Games</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Trade</h4>
+        <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener">Raydium</a>
+        <a href="https://dexscreener.com/solana/br9ftpz3mmvzcpaacqcjqjxgvbmitntdb31odyq7paje" target="_blank" rel="noopener">DEX Screener</a>
+        <a href="https://solscan.io/token/9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener">Solscan</a>
+        <a href="https://birdeye.so/token/9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump?chain=solana" target="_blank" rel="noopener">Birdeye</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-h">Community</h4>
+        
+          <a href="https://x.com/VelatronCrypto" target="_blank" rel="noopener">X / Twitter</a>
+        
+          <a href="https://t.me/velatron5B" target="_blank" rel="noopener">Telegram</a>
+        
+          <a href="https://tiktok.com/@xyourmeme" target="_blank" rel="noopener">TikTok</a>
+        
+          <a href="https://facebook.com/people/Velatron-Crypto/" target="_blank" rel="noopener">Facebook</a>
+        
+        <a href="mailto:contact@velatrontoken.com">contact@velatrontoken.com</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="muted">&copy; 2026 Velatron. All rights reserved.</span>
+      <a href="/legal" class="muted">Legal &amp; Disclaimer</a>
+    </div>
+  </div>
+</footer>
+  
+
+  <script src="/static/js/modules/swal-theme.js?v=1778444561"></script>
+  <script src="/static/js/wallet/phantom.js?v=1778444561"></script>
+  <script src="/static/js/modules/nav.js?v=1778444561"></script>
+  <script src="/static/js/main.js?v=1778444561"></script>
+  
+  <script src="/static/js/modules/reveal.js"></script>
+  <script src="/static/js/modules/copy.js"></script>
+
+</body>
+</html>

@@ -46,7 +46,7 @@ LINKS = [
     {
         "name": "Raydium",
         "handle": "Swap",
-        "url": "https://raydium.io/swap/?inputMint=sol&outputMint=9Z3FmHsMvETwp42RS5U5bQ6HWztorCNgbjzAWRGPpump",
+        "url": "https://raydium.io/swap/?inputMint=sol&outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump",
         "icon": "⇋",
     },
 ]

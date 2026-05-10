@@ -5,8 +5,8 @@
   --vltn-bg-3: #102036;
   --vltn-surface-glass: rgba(11, 21, 36, 0.55);
   --vltn-surface-elev: rgba(16, 32, 54, 0.7);
-  --vltn-border: rgba(0, 255, 156, 0.18);
-  --vltn-border-strong: rgba(0, 255, 156, 0.45);
+  --vltn-border: rgba(77, 255, 90, 0.18);
+  --vltn-border-strong: rgba(77, 255, 90, 0.45);
   --vltn-border-cyan: rgba(58, 214, 255, 0.32);
   --vltn-border-red: rgba(255, 77, 109, 0.35);
 
@@ -14,15 +14,16 @@
   --vltn-text-muted: #7aa0b8;
   --vltn-text-dim: #4d6b80;
 
-  --vltn-neon: #00ff9c;
-  --vltn-neon-soft: rgba(0, 255, 156, 0.25);
-  --vltn-neon-glow: rgba(0, 255, 156, 0.55);
+  --vltn-neon: #4dff5a;
+  --vltn-neon-soft: rgba(77, 255, 90, 0.25);
+  --vltn-neon-glow: rgba(77, 255, 90, 0.55);
+  --vltn-neon-deep: #1ec43a;
   --vltn-cyan: #3ad6ff;
   --vltn-cyan-soft: rgba(58, 214, 255, 0.28);
   --vltn-amber: #ffb547;
   --vltn-red: #ff4d6d;
   --vltn-violet: #a78bfa;
-  --vltn-on-neon: #00140c;
+  --vltn-on-neon: #0a1f08;
 
   --bg: var(--vltn-bg-1);
   --neon: var(--vltn-neon);
@@ -76,8 +77,8 @@
   --shadow-3: 0 18px 60px rgba(0, 0, 0, 0.55);
 
   --glow-sm: 0 0 12px var(--vltn-neon-soft);
-  --glow-md: 0 0 24px var(--vltn-neon-soft), 0 0 60px rgba(0, 255, 156, 0.12);
-  --glow-lg: 0 0 40px var(--vltn-neon-glow), 0 0 90px rgba(0, 255, 156, 0.2);
+  --glow-md: 0 0 24px var(--vltn-neon-soft), 0 0 60px rgba(77, 255, 90, 0.12);
+  --glow-lg: 0 0 40px var(--vltn-neon-glow), 0 0 90px rgba(77, 255, 90, 0.2);
   --glow-cyan: 0 0 24px var(--vltn-cyan-soft), 0 0 60px rgba(58, 214, 255, 0.12);
 
   --blur-sm: 6px;

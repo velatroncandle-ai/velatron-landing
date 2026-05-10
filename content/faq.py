@@ -12,14 +12,14 @@ FAQS = [
         "q": "Where can I buy VLTN?",
         "a": (
             "VLTN trades on Solana via Raydium. The official contract is "
-            "9Z3FmHsMvETwp42RS5U5bQ6HWztorCNgbjzAWRGPpump — always verify the address "
+            "9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump — always verify the address "
             "before swapping. Use the 'Buy VLTN' button or the live DEX Screener chart."
         ),
     },
     {
         "q": "Is liquidity locked?",
         "a": (
-            "Yes. 201,200,000 VLTN (20.12% of total supply) is locked through "
+            "Yes. 100,000,000 VLTN (10% of total supply) is locked through "
             "Streamflow, with on-chain receipts viewable via Solscan and Birdeye. "
             "Additional tokens will be locked as the project grows."
         ),

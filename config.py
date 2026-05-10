@@ -1,14 +1,17 @@
 import os
+import time
 from dotenv import load_dotenv
 
 load_dotenv()
+
+APP_VERSION = str(int(time.time()))
 
 
 def _env(key: str, default: str = "") -> str:
     return os.environ.get(key, default).strip()
 
 
-TOKEN_MINT = _env("TOKEN_MINT", "9Z3FmHsMvETwp42RS5U5bQ6HWztorCNgbjzAWRGPpump")
+TOKEN_MINT = _env("TOKEN_MINT", "9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump")
 MERCHANT_WALLET = _env("MERCHANT_WALLET", "")
 RPC_URL = _env("RPC_URL", "https://api.mainnet-beta.solana.com")
 ALCHEMY_API_KEY = _env("ALCHEMY_API_KEY", "")

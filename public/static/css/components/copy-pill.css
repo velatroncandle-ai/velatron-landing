@@ -1,0 +1,68 @@
+.copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.85rem 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--vltn-surface-glass);
+  border: 1px solid var(--vltn-border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--vltn-text);
+  cursor: pointer;
+  transition: border-color var(--dur-2) var(--ease-out),
+              box-shadow var(--dur-3) var(--ease-out);
+  max-width: 100%;
+}
+
+.copy-pill:hover {
+  border-color: var(--vltn-border-strong);
+  box-shadow: var(--glow-sm);
+}
+
+.copy-pill .copy-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 22ch;
+}
+
+.copy-pill .copy-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--vltn-neon);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.copy-pill.is-copied .copy-icon { transform: scale(1.2); }
+
+.copy-pill.is-copied {
+  border-color: var(--vltn-neon);
+  background: rgba(77, 255, 90, 0.08);
+}
+
+.copy-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  padding: 0.75rem 1.25rem;
+  background: var(--vltn-bg-2);
+  border: 1px solid var(--vltn-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--vltn-neon);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-wide);
+  box-shadow: var(--glow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
+  z-index: 9999;
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
