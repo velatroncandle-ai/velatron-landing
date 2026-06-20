@@ -8,10 +8,7 @@ TOKEN = {
     "contract": "9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump",
     "dev_wallet": "AKZiBrfJWbtU1ppiyP7i5iQWHksaSMfuc7eJtLmpm69E",
     "burn_wallet": "39eGpD2GwCM6eyvx8o1xtZ8YKNAVc5biv7gcvk8yPMrd",
-    "locked_amount": "100,000,000",
-    "locked_pct": "10%",
     "launchpad": "Pump.fun",
-    "streamflow_url": "https://app.streamflow.finance/contract/solana/mainnet/3Zohjg1BL1BqEqJVoxdjB1aTyfYV2QB7y6tcswXxjSmx?new=",
     "raydium_url": "https://raydium.io/swap/?inputMint=sol&outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump",
     "dexscreener_url": "https://dexscreener.com/solana/br9ftpz3mmvzcpaacqcjqjxgvbmitntdb31odyq7paje",
     "solscan_url": "https://solscan.io/token/9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump",
@@ -53,5 +50,4 @@ STATS = [
     {"label": "Total Supply", "value": "1,000,000,000", "suffix": "VLTN"},
     {"label": "Chain", "value": "Solana", "suffix": ""},
     {"label": "Tax", "value": "0", "suffix": "%"},
-    {"label": "Locked", "value": "10", "suffix": "%"},
 ]

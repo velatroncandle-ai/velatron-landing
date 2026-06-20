@@ -17,14 +17,6 @@ FAQS = [
         ),
     },
     {
-        "q": "Is liquidity locked?",
-        "a": (
-            "Yes. 100,000,000 VLTN (10% of total supply) is locked through "
-            "Streamflow, with on-chain receipts viewable via Solscan and Birdeye. "
-            "Additional tokens will be locked as the project grows."
-        ),
-    },
-    {
         "q": "What is the tax on transactions?",
         "a": "0%. No buy tax, no sell tax. The contract is non-upgradable.",
     },

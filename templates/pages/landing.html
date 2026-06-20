@@ -5,7 +5,7 @@
 {% block head_extra %}
   <meta name="description" content="Velatron (VLTN) — the Guardian of the Bullrun. A community-driven Solana token with comics, music, games, and real utility through PDX Beam.">
   <meta property="og:title" content="Velatron — The Guardian of the Bullrun">
-  <meta property="og:description" content="VLTN. Live on Solana. 0% tax, 10% locked, 1B supply. Comics, music, games, and real-world utility.">
+  <meta property="og:description" content="VLTN. Live on Solana. 0% tax, 1B supply. Comics, music, games, and real-world utility.">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/landing.css') }}">
 {% endblock %}
 
@@ -30,7 +30,10 @@
 {% endblock %}
 
 {% block scripts_extra %}
-  <script src="{{ url_for('static', filename='js/modules/reveal.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/modules/copy.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/modules/scrollspy.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/modules/reveal.js') }}?v={{ APP_VERSION }}"></script>
+  <script src="{{ url_for('static', filename='js/modules/copy.js') }}?v={{ APP_VERSION }}"></script>
+  <script src="{{ url_for('static', filename='js/modules/scrollspy.js') }}?v={{ APP_VERSION }}"></script>
+  <script src="{{ url_for('static', filename='js/modules/live-data.js') }}?v={{ APP_VERSION }}"></script>
+  <script src="{{ url_for('static', filename='js/modules/counters.js') }}?v={{ APP_VERSION }}"></script>
+  <script src="{{ url_for('static', filename='js/modules/intro.js') }}?v={{ APP_VERSION }}"></script>
 {% endblock %}

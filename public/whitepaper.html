@@ -16,7 +16,7 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.6/lib/index.iife.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/main.css?v=1778444561">
+  <link rel="stylesheet" href="/static/css/main.css?v=1781969117">
   
   <link rel="stylesheet" href="/static/css/pages/doc.css">
 
@@ -24,10 +24,10 @@
 <body class="">
   
     <header class="site-header">
-  <a href="/" class="brand">
-    <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="36" height="36" decoding="async">
+  <button type="button" class="brand brand-button" data-href="/" aria-label="Velatron home">
+    <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="" width="36" height="36" decoding="async" draggable="false">
     <span class="brand-name">VELATRON</span>
-  </a>
+  </button>
 
   <nav class="primary-nav">
     <a href="/#lore" data-anchor="lore">Lore</a>
@@ -104,7 +104,6 @@
       <div class="doc-meta">
         <span class="pill pill-neon">VLTN</span>
         <span class="pill">⛓ Solana</span>
-        <span class="pill pill-cyan">🔒 10% locked</span>
         <a class="pill" href="https://solscan.io/token/9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener">Solscan</a>
       </div>
     </header>
@@ -116,10 +115,9 @@
         <a href="#vision">2. Vision &amp; mission</a>
         <a href="#tokenomics">3. Tokenomics</a>
         <a href="#liquidity">4. Liquidity strategy</a>
-        <a href="#lock">5. Lock &amp; transparency</a>
-        <a href="#utility">6. Utility &amp; PDX Beam</a>
-        <a href="#roadmap">7. Roadmap</a>
-        <a href="#disclaimer">8. Disclaimer</a>
+        <a href="#utility">5. Utility &amp; PDX Beam</a>
+        <a href="#roadmap">6. Roadmap</a>
+        <a href="#disclaimer">7. Disclaimer</a>
       </aside>
 
       <article class="doc-body">
@@ -177,23 +175,8 @@
           <p><strong>Burn wallet</strong> for sporadic burns: <span class="mono">39eGpD2GwCM6eyvx8o1xtZ8YKNAVc5biv7gcvk8yPMrd</span></p>
         </section>
 
-        <section class="doc-section" id="lock">
-          <h2>5. Lock &amp; transparency</h2>
-          <div class="callout">
-            A significant portion of supply is locked to reinforce long-term stability and investor confidence.
-          </div>
-          <ul>
-            <li>Total supply — 1,000,000,000 VLTN</li>
-            <li>Total locked — 100,000,000 VLTN</li>
-            <li>Percentage locked — 10% of supply</li>
-            <li>Lock service — Streamflow (<a href="https://app.streamflow.finance/contract/solana/mainnet/3Zohjg1BL1BqEqJVoxdjB1aTyfYV2QB7y6tcswXxjSmx?new=" target="_blank" rel="noopener" class="text-neon">view contract</a>)</li>
-          </ul>
-          <p><strong>Velatron dev wallet</strong>: <span class="mono">AKZiBrfJWbtU1ppiyP7i5iQWHksaSMfuc7eJtLmpm69E</span></p>
-          <p>All wallet activity is fully trackable on-chain via Solscan and Birdeye. Additional tokens will continue to be strategically locked as the project grows.</p>
-        </section>
-
         <section class="doc-section" id="utility">
-          <h2>6. Utility &amp; PDX Beam alliance</h2>
+          <h2>5. Utility &amp; PDX Beam alliance</h2>
           <p>Velatron x PDX Beam is an alliance powering a new era of decentralized shopping. Through this partnership, VLTN holders will be able to buy anything — anytime, anywhere — using crypto (CTC). Real utility, real adoption.</p>
           <p>Beyond payments, the Velatron ecosystem includes:</p>
           <ul>
@@ -205,7 +188,7 @@
         </section>
 
         <section class="doc-section" id="roadmap">
-          <h2>7. Roadmap</h2>
+          <h2>6. Roadmap</h2>
           
             <h3>Phase 1 · Launch <span class="chip chip-done" style="margin-left:8px;">Live</span></h3>
             <ul>
@@ -230,7 +213,7 @@
         </section>
 
         <section class="doc-section" id="disclaimer">
-          <h2>8. Disclaimer</h2>
+          <h2>7. Disclaimer</h2>
           <div class="callout callout-warn">
             <p><strong>This is not financial advice.</strong> Velatron is a meme token built for storytelling, fun, and community. Crypto markets are volatile. Do your own research and only allocate what you can afford to lose. Past performance does not predict future returns.</p>
           </div>
@@ -248,7 +231,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="40" height="40" decoding="async">
+          <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="40" height="40" decoding="async" draggable="false">
           <span class="brand-name">VELATRON</span>
         </div>
         <p class="muted footer-tag">Velatron (VLTN) — born in the blockchain core, forged for the green candle. Live on Solana since February 2026.</p>
@@ -288,13 +271,13 @@
       <div class="footer-col">
         <h4 class="footer-h">Community</h4>
         
-          <a href="https://x.com/VelatronCrypto" target="_blank" rel="noopener">X / Twitter</a>
+          <a href="https://x.com/VelatronX" target="_blank" rel="noopener">X / Twitter</a>
         
           <a href="https://t.me/velatron5B" target="_blank" rel="noopener">Telegram</a>
         
           <a href="https://tiktok.com/@xyourmeme" target="_blank" rel="noopener">TikTok</a>
         
-          <a href="https://facebook.com/people/Velatron-Crypto/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.facebook.com/profile.php?id=61584542687274" target="_blank" rel="noopener">Facebook</a>
         
         <a href="mailto:contact@velatrontoken.com">contact@velatrontoken.com</a>
       </div>
@@ -308,10 +291,11 @@
 </footer>
   
 
-  <script src="/static/js/modules/swal-theme.js?v=1778444561"></script>
-  <script src="/static/js/wallet/phantom.js?v=1778444561"></script>
-  <script src="/static/js/modules/nav.js?v=1778444561"></script>
-  <script src="/static/js/main.js?v=1778444561"></script>
+  <script src="/static/js/modules/swal-theme.js?v=1781969117"></script>
+  <script src="/static/js/wallet/phantom.js?v=1781969117"></script>
+  <script src="/static/js/modules/nav.js?v=1781969117"></script>
+  <script src="/static/js/main.js?v=1781969117"></script>
+  <script src="/static/js/modules/konami.js?v=1781969117"></script>
   
   <script src="/static/js/modules/reveal.js"></script>
   <script src="/static/js/modules/copy.js"></script>

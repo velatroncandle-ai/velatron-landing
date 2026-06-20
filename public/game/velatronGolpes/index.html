@@ -182,25 +182,7 @@
   </style>
 </head>
 <body>
-    <div id="menu"></div>
-
-<script>
-fetch("../menu.html")
-  .then(r => r.text())
-  .then(html => {
-    document.getElementById("menu").innerHTML = html;
-
-    const hamburger = document.getElementById('hamburger');
-    const drawer = document.getElementById('drawer');
-
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      drawer.classList.toggle('open');
-    });
-  });
-</script>
-  
-  <div id="gameContainer">
+    <div id="gameContainer">
     <canvas id="gameCanvas"></canvas>
 
     <div class="visual-controls">

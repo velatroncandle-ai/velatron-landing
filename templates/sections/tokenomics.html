@@ -44,13 +44,13 @@
             <div class="dist-meta">
               <div class="dist-head">
                 <span class="dist-label">{{ d.label }}</span>
-                <span class="dist-pct mono">{{ d.pct }}%</span>
+                <span class="dist-pct mono"><span class="counter" data-target="{{ d.pct }}">{{ d.pct }}</span>%</span>
               </div>
               <div class="dist-sub">
-                <span class="mono muted">{{ d.amount }} VLTN</span>
+                <span class="mono muted"><span class="counter" data-target="{{ d.amount }}">{{ d.amount }}</span> VLTN</span>
                 <span class="muted dist-blurb">· {{ d.blurb }}</span>
               </div>
-              <div class="dist-bar"><span style="width: {{ d.pct }}%; background: {{ d.color }};"></span></div>
+              <div class="dist-bar"><span data-bar-target="{{ d.pct }}" style="width: 0%; background: {{ d.color }};"></span></div>
             </div>
           </li>
         {% endfor %}
@@ -107,15 +107,6 @@
         <p class="wallet-note muted">Sporadic burns from the development reserve to reinforce scarcity.</p>
       </div>
 
-      <div class="wallet-card card-glass card-cyan reveal" data-reveal="up" data-delay="3">
-        <div class="wallet-head">
-          <span class="eyebrow" style="margin:0;color:var(--vltn-cyan);">Streamflow lock</span>
-          <span class="chip chip-live">{{ TOKEN.locked_pct }}</span>
-        </div>
-        <p class="text-cyan mono lock-amt">{{ TOKEN.locked_amount }} VLTN</p>
-        <p class="wallet-note muted">Locked through Streamflow — verifiable on-chain. More tokens locked as the project grows.</p>
-        <a href="{{ TOKEN.streamflow_url }}" target="_blank" rel="noopener" class="btn btn-cyan btn-sm">View on Streamflow →</a>
-      </div>
     </div>
   </div>
 </section>

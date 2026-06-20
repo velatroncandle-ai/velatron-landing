@@ -22,6 +22,21 @@
   font-weight: 800;
   letter-spacing: var(--tracking-wide);
   flex-shrink: 0;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.brand img,
+.brand .brand-logo,
+.brand .brand-mark,
+.brand .brand-name {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
 }
 
 .brand-mark {
@@ -44,6 +59,21 @@
   flex-shrink: 0;
   filter: drop-shadow(0 0 8px var(--vltn-neon-soft));
   transition: filter var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.brand-button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
 }
 
 .brand:hover .brand-logo {

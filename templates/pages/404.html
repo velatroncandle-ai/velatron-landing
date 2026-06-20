@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}404 · Lost in the Void · Velatron{% endblock %}
+
+{% block head_extra %}
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/landing.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/notfound.css') }}">
+{% endblock %}
+
+{% block body_class %}notfound-page{% endblock %}
+
+{% block content %}
+<main class="nf-shell">
+  <div class="nf-bg" aria-hidden="true">
+    <img src="{{ url_for('static', filename='images/velatron-universe.jpg') }}"
+         alt="" class="nf-bg-img" loading="eager" decoding="async" draggable="false">
+    <div class="nf-bg-scrim"></div>
+    <div class="nf-bg-mesh"></div>
+    <div class="scanline"></div>
+  </div>
+
+  <div class="container nf-content">
+    <span class="eyebrow nf-eyebrow">// Error · 404</span>
+
+    <h1 class="nf-code reveal" data-reveal="up">
+      <span class="nf-glitch" data-text="404">404</span>
+    </h1>
+
+    <h2 class="nf-title reveal" data-reveal="up" data-delay="1">
+      Lost in the <span class="accent">void.</span>
+    </h2>
+
+    <p class="nf-sub reveal" data-reveal="up" data-delay="2">
+      The Guardian scanned the chain and couldn't find what you were looking for.
+      Even the green candles can't reach this corner.
+    </p>
+
+    <div class="nf-actions reveal" data-reveal="up" data-delay="3">
+      <a href="/" class="btn btn-neon btn-lg">
+        <span>Return to the Bullrun</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href="/whitepaper" class="btn btn-ghost btn-lg">Read the Whitepaper</a>
+    </div>
+
+    <div class="nf-quick reveal" data-reveal="fade" data-delay="4">
+      <span class="muted mono nf-quick-label">Try these instead</span>
+      <div class="nf-quick-grid">
+        <a class="nf-quick-card card-glass" href="/#lore">
+          <span class="nf-quick-icon">📖</span>
+          <span class="nf-quick-name">Lore</span>
+          <span class="nf-quick-sub">Origin · powers · villains</span>
+        </a>
+        <a class="nf-quick-card card-glass" href="/#tokenomics">
+          <span class="nf-quick-icon">🪙</span>
+          <span class="nf-quick-name">Tokenomics</span>
+          <span class="nf-quick-sub">Supply · lock · wallets</span>
+        </a>
+        <a class="nf-quick-card card-glass" href="/comic">
+          <span class="nf-quick-icon">💥</span>
+          <span class="nf-quick-name">Comics</span>
+          <span class="nf-quick-sub">Token-gated reader</span>
+        </a>
+        <a class="nf-quick-card card-glass" href="/game/">
+          <span class="nf-quick-icon">🎮</span>
+          <span class="nf-quick-name">Arcade</span>
+          <span class="nf-quick-sub">Osos &amp; Golpes</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="nf-meta mono muted">
+      <span data-live="status"><span class="live-dot"></span></span>
+      Path requested: <code class="nf-path" id="nf-path">…</code>
+    </p>
+  </div>
+</main>
+
+<script>
+  (function () {
+    var el = document.getElementById("nf-path");
+    if (!el) return;
+    var p = window.location.pathname + window.location.search;
+    el.textContent = p.length > 60 ? p.slice(0, 57) + "…" : p;
+  })();
+</script>
+{% endblock %}
+
+{% block scripts_extra %}
+  <script src="{{ url_for('static', filename='js/modules/reveal.js') }}?v={{ APP_VERSION }}"></script>
+{% endblock %}

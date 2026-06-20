@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Velatron — The Guardian of the Bullrun</title>
+  <title>404 · Lost in the Void · Velatron</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/static/images/vltn-favicon.png">
   <link rel="apple-touch-icon" href="/static/images/vltn-logo-256.png">
   <meta property="og:image" content="/static/images/velatron-banner.jpg">
@@ -16,21 +16,20 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.6/lib/index.iife.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/main.css?v=1778444561">
+  <link rel="stylesheet" href="/static/css/main.css?v=1781969117">
   
-  <meta name="description" content="Velatron (VLTN) — the Guardian of the Bullrun. A community-driven Solana token with comics, music, games, and real utility through PDX Beam.">
-  <meta property="og:title" content="Velatron — The Guardian of the Bullrun">
-  <meta property="og:description" content="VLTN. Live on Solana. 0% tax, 10% locked, 1B supply. Comics, music, games, and real-world utility.">
+  <meta name="robots" content="noindex">
   <link rel="stylesheet" href="/static/css/pages/landing.css">
+  <link rel="stylesheet" href="/static/css/pages/notfound.css">
 
 </head>
-<body class="landing-page">
+<body class="notfound-page">
   
     <header class="site-header">
-  <a href="/" class="brand">
-    <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="36" height="36" decoding="async">
+  <button type="button" class="brand brand-button" data-href="/" aria-label="Velatron home">
+    <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="" width="36" height="36" decoding="async" draggable="false">
     <span class="brand-name">VELATRON</span>
-  </a>
+  </button>
 
   <nav class="primary-nav">
     <a href="/#lore" data-anchor="lore">Lore</a>
@@ -98,998 +97,80 @@
   
 
   
-  <section class="hero" id="hero">
-  <div class="bg-mesh"></div>
-  <div class="scanline"></div>
-
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <span class="pill pill-live reveal" data-reveal="fade">
-        <span class="live-dot"></span>
-        <span>Live on Solana</span>
-        <span class="muted mono">·</span>
-        <span class="mono">since Feb 2026</span>
-      </span>
-
-      <h1 class="hero-title reveal" data-reveal="up" data-delay="1">
-        <span class="hero-line">The Guardian of the Bullrun</span>
-        <span class="hero-line accent">Has Awakened.</span>
-      </h1>
-
-      <p class="hero-sub reveal" data-reveal="up" data-delay="2">Velatron (VLTN) — born in the blockchain core, forged for the green candle. Live on Solana since February 2026.</p>
-
-      <div class="hero-actions reveal" data-reveal="up" data-delay="3">
-        <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener" class="btn btn-neon btn-lg">
-          <span>Buy VLTN</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="/whitepaper" class="btn btn-ghost btn-lg">Read Whitepaper</a>
-        <a href="https://dexscreener.com/solana/br9ftpz3mmvzcpaacqcjqjxgvbmitntdb31odyq7paje" target="_blank" rel="noopener" class="btn btn-ghost btn-lg btn-icon" title="Live chart">📈</a>
-      </div>
-
-      <div class="hero-meta reveal" data-reveal="fade" data-delay="4">
-        <div class="meta-item"><span class="muted">Chain</span><strong>Solana</strong></div>
-        <div class="meta-item"><span class="muted">Supply</span><strong class="mono">1,000,000,000</strong></div>
-        <div class="meta-item"><span class="muted">Tax</span><strong class="text-neon">0%</strong></div>
-        <div class="meta-item"><span class="muted">Locked</span><strong class="text-cyan">10%</strong></div>
-      </div>
-    </div>
-
-    <div class="hero-visual reveal" data-reveal="scale" data-delay="2">
-      <figure class="hero-art">
-        <img src="/static/images/velatron-solana.jpg"
-             alt="Velatron forging a Solana sigil amid the matrix code rain"
-             class="hero-art-img" loading="eager" decoding="async">
-        <span class="hero-art-chip">
-          <span class="live-dot"></span>
-          <span class="mono">VLTN/SOL · mainnet</span>
-        </span>
-        <div class="hero-art-strip">
-          <div><span class="muted">Holders</span><strong>5.4K+</strong></div>
-          <div><span class="muted">Locked</span><strong class="text-cyan">10%</strong></div>
-          <div><span class="muted">Tax</span><strong class="text-neon">0%</strong></div>
-        </div>
-      </figure>
-      <div class="hero-glow float-y" aria-hidden="true"></div>
-    </div>
+<main class="nf-shell">
+  <div class="nf-bg" aria-hidden="true">
+    <img src="/static/images/velatron-universe.jpg"
+         alt="" class="nf-bg-img" loading="eager" decoding="async" draggable="false">
+    <div class="nf-bg-scrim"></div>
+    <div class="nf-bg-mesh"></div>
+    <div class="scanline"></div>
   </div>
-</section>
-  <section class="status-strip" aria-label="Token status">
-  <div class="container status-row">
-    <button class="copy-pill mono" data-copy="9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" type="button" title="Copy contract">
-      <span class="muted">CA</span>
-      <span class="copy-text">9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump</span>
-      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <rect x="9" y="9" width="13" height="13" rx="2"/>
-        <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
-      </svg>
-    </button>
-    <span class="pill pill-neon">0% Tax</span>
-    <a class="pill pill-cyan" href="https://app.streamflow.finance/contract/solana/mainnet/3Zohjg1BL1BqEqJVoxdjB1aTyfYV2QB7y6tcswXxjSmx?new=" target="_blank" rel="noopener">
-      🔒 10% Locked
-    </a>
-    <span class="pill">⛓ Solana</span>
-    <a class="pill" href="https://dexscreener.com/solana/br9ftpz3mmvzcpaacqcjqjxgvbmitntdb31odyq7paje" target="_blank" rel="noopener">📈 Live chart</a>
-  </div>
-</section>
-  <section class="section section-lore" id="lore">
-  <div class="container">
-    <div class="lore-grid">
-      <div class="lore-copy reveal" data-reveal="up">
-        <span class="eyebrow">// Lore</span>
-        <h2 class="section-title">Born from the <span class="accent">green candle</span>.</h2>
-        <p class="section-lead">Velatron originated in the Blockchain Core — a small green candle flickering amid the volatility. During the 2021 bullrun, that candle absorbed the energy of millions of traders&#39; hopes and became sentient. Shaped by Bitcoin&#39;s influence, Ethereum&#39;s logic, and Solana&#39;s speed, Velatron rose as the Protector of Decentralized Markets.</p>
 
-        <div class="lore-mission stack">
-          
-            <div class="mission-item">
-              <span class="mission-dot"></span>
-              <span>Protect traders from market crashes and manipulation</span>
-            </div>
-          
-            <div class="mission-item">
-              <span class="mission-dot"></span>
-              <span>Guide communities through market turbulence</span>
-            </div>
-          
-            <div class="mission-item">
-              <span class="mission-dot"></span>
-              <span>Rekindle hope during downturns</span>
-            </div>
-          
-        </div>
+  <div class="container nf-content">
+    <span class="eyebrow nf-eyebrow">// Error · 404</span>
 
-        <a href="/lore" class="btn btn-ghost">Read full lore →</a>
-      </div>
+    <h1 class="nf-code reveal" data-reveal="up">
+      <span class="nf-glitch" data-text="404">404</span>
+    </h1>
 
-      <figure class="lore-visual reveal" data-reveal="up" data-delay="2">
-        <div class="lore-glow" aria-hidden="true"></div>
-        <img src="/static/images/velatron-universe.jpg"
-             alt="Velatron and the bullrun guardian dragon overlooking the neon citadel"
-             class="lore-img" loading="lazy" decoding="async">
-        <figcaption class="lore-slogan">
-          <span class="quote-mark" aria-hidden="true">“</span>
-          <p>Where there are red candles, I bring the green. Where there is fear, I bring the bullrun. I am Velatron.</p>
-          <span class="lore-slogan-attr mono muted">— Velatron</span>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-  <section class="section section-powers" id="powers">
-  <div class="container">
-    <header class="section-head reveal" data-reveal="up">
-      <span class="eyebrow">// Arsenal</span>
-      <h2 class="section-title">Three green candles. <span class="accent-cyan">One ascension.</span></h2>
-      <p class="section-lead">The signature powers of the Guardian — defensive, offensive, and ultimate.</p>
-    </header>
+    <h2 class="nf-title reveal" data-reveal="up" data-delay="1">
+      Lost in the <span class="accent">void.</span>
+    </h2>
 
-    <div class="grid grid-3 powers-grid">
-      
-        <article class="card-glass card-feature tilt reveal" data-reveal="up" data-delay="1">
-          <div class="card-icon">🔥</div>
-          <h3 class="card-title">Rising Flame</h3>
-          <p class="card-text">Bullish energy that activates Bull Mode and ignites a green wave across the chart.</p>
-          <div class="card-meta">Center candle</div>
-        </article>
-      
-        <article class="card-glass card-feature tilt reveal" data-reveal="up" data-delay="2">
-          <div class="card-icon">🛡️</div>
-          <h3 class="card-title">Market Shield</h3>
-          <p class="card-text">Defensive barrier against manipulation and panic — absorbs FUD before it lands.</p>
-          <div class="card-meta">Left candle</div>
-        </article>
-      
-        <article class="card-glass card-feature tilt reveal" data-reveal="up" data-delay="3">
-          <div class="card-icon">⚡</div>
-          <h3 class="card-title">Momentum Pulse</h3>
-          <p class="card-text">Offensive shockwaves that break through resistance and reset the trend.</p>
-          <div class="card-meta">Right candle</div>
-        </article>
-      
-    </div>
+    <p class="nf-sub reveal" data-reveal="up" data-delay="2">
+      The Guardian scanned the chain and couldn't find what you were looking for.
+      Even the green candles can't reach this corner.
+    </p>
 
-    <div class="grid grid-2 powers-grid powers-ult">
-      <article class="card-glass card-feature card-cyan tilt reveal" data-reveal="up">
-        <div class="card-icon">👁️</div>
-        <h3 class="card-title">Emerald Laser Vision</h3>
-        <p class="card-text">Concentrated bullish energy beams from the Chart Vision Goggles — cuts through obstacles and FUD alike.</p>
-        <div class="card-meta">Special ability</div>
-      </article>
-
-      <article class="card-glass card-feature card-cyan tilt reveal" data-reveal="up" data-delay="2">
-        <div class="card-icon">💎</div>
-        <h3 class="card-title">Green Ascension</h3>
-        <p class="card-text">Ultimate form. Maximum power, full emerald glow, transformed cape. Reserved for the strongest bullruns.</p>
-        <div class="card-meta">Ultimate form</div>
-      </article>
-    </div>
-  </div>
-</section>
-  <section class="section section-villains" id="villains">
-  <div class="bg-mesh villains-mesh"></div>
-
-  <div class="container section-content">
-    <header class="section-head reveal" data-reveal="up">
-      <span class="eyebrow">// Antagonists</span>
-      <h2 class="section-title">The <span style="color:var(--vltn-red);text-shadow:0 0 24px rgba(255,77,109,.4);">red candle</span> league.</h2>
-      <p class="section-lead">Every bullrun has its hunters. Velatron faces six.</p>
-    </header>
-
-    <div class="grid grid-3 villains-grid">
-      
-        <article class="card-glass card-feature card-red tilt reveal" data-reveal="up" data-delay="1">
-          <div class="card-icon villain-icon">🐻</div>
-          <h3 class="card-title">Crash Bears</h3>
-          <p class="card-text">Red-glowing mutants that feed on panic selling.</p>
-        </article>
-      
-        <article class="card-glass card-feature card-red tilt reveal" data-reveal="up" data-delay="2">
-          <div class="card-icon villain-icon">🕷️</div>
-          <h3 class="card-title">FUD Spider</h3>
-          <p class="card-text">Spreads Fear, Uncertainty, and Doubt across markets.</p>
-        </article>
-      
-        <article class="card-glass card-feature card-red tilt reveal" data-reveal="up" data-delay="3">
-          <div class="card-icon villain-icon">👹</div>
-          <h3 class="card-title">Centralix</h3>
-          <p class="card-text">Lord of the Red Candle. Velatron&#39;s primary nemesis.</p>
-        </article>
-      
-        <article class="card-glass card-feature card-red tilt reveal" data-reveal="up" data-delay="1">
-          <div class="card-icon villain-icon">🤖</div>
-          <h3 class="card-title">Bot Swarm</h3>
-          <p class="card-text">A metallic army creating artificial market chaos.</p>
-        </article>
-      
-        <article class="card-glass card-feature card-red tilt reveal" data-reveal="up" data-delay="2">
-          <div class="card-icon villain-icon">🎯</div>
-          <h3 class="card-title">The Snipers</h3>
-          <p class="card-text">Precision hunters targeting new investors.</p>
-        </article>
-      
-        <article class="card-glass card-feature card-red tilt reveal" data-reveal="up" data-delay="3">
-          <div class="card-icon villain-icon">🪤</div>
-          <h3 class="card-title">The Rugpullers</h3>
-          <p class="card-text">Deceptive tricksters luring victims before vanishing.</p>
-        </article>
-      
-    </div>
-  </div>
-</section>
-  
-
-  
-  
-  
-  
-
-  
-  
-  
-  
-
-  
-  
-  
-  
-
-  
-  
-  
-  
-
-
-<section class="section section-tokenomics" id="tokenomics">
-  <div class="container">
-    <header class="section-head reveal" data-reveal="up">
-      <span class="eyebrow">// Tokenomics</span>
-      <h2 class="section-title">Built for <span class="accent">sustainable green.</span></h2>
-      <p class="section-lead">Fixed supply. Zero tax. Liquidity locked. On-chain receipts.</p>
-    </header>
-
-    <div class="stats-row reveal" data-reveal="up">
-      
-        <div class="badge-stat">
-          <span class="label">Total Supply</span>
-          <span class="value">
-            <span class="counter" data-target="1,000,000,000">1,000,000,000</span>
-            <span class="suffix">VLTN</span>
-          </span>
-        </div>
-      
-        <div class="badge-stat">
-          <span class="label">Chain</span>
-          <span class="value">
-            <span class="counter" data-target="Solana">Solana</span>
-            
-          </span>
-        </div>
-      
-        <div class="badge-stat">
-          <span class="label">Tax</span>
-          <span class="value">
-            <span class="counter" data-target="0">0</span>
-            <span class="suffix">%</span>
-          </span>
-        </div>
-      
-        <div class="badge-stat">
-          <span class="label">Locked</span>
-          <span class="value">
-            <span class="counter" data-target="10">10</span>
-            <span class="suffix">%</span>
-          </span>
-        </div>
-      
-    </div>
-
-    <div class="tokenomics-grid">
-      <div class="donut-wrap reveal" data-reveal="scale">
-        <div class="donut" style="background: conic-gradient(#4dff5a 0.0deg 144.0deg, #3ad6ff 144.0deg 270.0deg, #ffb547 270.0deg 324.0deg, #a78bfa 324.0deg 360.0deg);">
-          <div class="donut-hole">
-            <span class="donut-supply mono">1B</span>
-            <span class="donut-label muted">VLTN supply</span>
-          </div>
-        </div>
-        <div class="donut-glow" aria-hidden="true"></div>
-      </div>
-
-      <ul class="distribution-list reveal" data-reveal="up" data-delay="1">
-        
-          <li class="dist-row">
-            <span class="dist-swatch" style="background: #4dff5a;"></span>
-            <div class="dist-meta">
-              <div class="dist-head">
-                <span class="dist-label">Liquidity Pool</span>
-                <span class="dist-pct mono">40%</span>
-              </div>
-              <div class="dist-sub">
-                <span class="mono muted">400,000,000 VLTN</span>
-                <span class="muted dist-blurb">· Trading stability, sustainable growth</span>
-              </div>
-              <div class="dist-bar"><span style="width: 40%; background: #4dff5a;"></span></div>
-            </div>
-          </li>
-        
-          <li class="dist-row">
-            <span class="dist-swatch" style="background: #3ad6ff;"></span>
-            <div class="dist-meta">
-              <div class="dist-head">
-                <span class="dist-label">Community &amp; Ecosystem</span>
-                <span class="dist-pct mono">35%</span>
-              </div>
-              <div class="dist-sub">
-                <span class="mono muted">350,000,000 VLTN</span>
-                <span class="muted dist-blurb">· Rewards, partnerships, expansion</span>
-              </div>
-              <div class="dist-bar"><span style="width: 35%; background: #3ad6ff;"></span></div>
-            </div>
-          </li>
-        
-          <li class="dist-row">
-            <span class="dist-swatch" style="background: #ffb547;"></span>
-            <div class="dist-meta">
-              <div class="dist-head">
-                <span class="dist-label">Marketing &amp; Growth</span>
-                <span class="dist-pct mono">15%</span>
-              </div>
-              <div class="dist-sub">
-                <span class="mono muted">150,000,000 VLTN</span>
-                <span class="muted dist-blurb">· Campaigns, influencers, brand</span>
-              </div>
-              <div class="dist-bar"><span style="width: 15%; background: #ffb547;"></span></div>
-            </div>
-          </li>
-        
-          <li class="dist-row">
-            <span class="dist-swatch" style="background: #a78bfa;"></span>
-            <div class="dist-meta">
-              <div class="dist-head">
-                <span class="dist-label">Development &amp; Operations</span>
-                <span class="dist-pct mono">10%</span>
-              </div>
-              <div class="dist-sub">
-                <span class="mono muted">100,000,000 VLTN</span>
-                <span class="muted dist-blurb">· Infrastructure, future builds</span>
-              </div>
-              <div class="dist-bar"><span style="width: 10%; background: #a78bfa;"></span></div>
-            </div>
-          </li>
-        
-      </ul>
-    </div>
-
-    <div class="wallets-grid">
-      <div class="wallet-card card-glass reveal" data-reveal="up">
-        <div class="wallet-head">
-          <span class="eyebrow" style="margin:0;">Contract</span>
-          <span class="chip chip-done">Verified</span>
-        </div>
-        <button class="copy-pill mono" data-copy="9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" type="button">
-          <span class="copy-text">9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump</span>
-          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2"/>
-            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
-          </svg>
-        </button>
-        <div class="wallet-links">
-          <a href="https://solscan.io/token/9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Solscan</a>
-          <a href="https://birdeye.so/token/9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump?chain=solana" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Birdeye</a>
-          <a href="https://dexscreener.com/solana/br9ftpz3mmvzcpaacqcjqjxgvbmitntdb31odyq7paje" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">DEX Screener</a>
-        </div>
-      </div>
-
-      <div class="wallet-card card-glass reveal" data-reveal="up" data-delay="1">
-        <div class="wallet-head">
-          <span class="eyebrow" style="margin:0;">Dev wallet</span>
-          <span class="chip">Public</span>
-        </div>
-        <button class="copy-pill mono" data-copy="AKZiBrfJWbtU1ppiyP7i5iQWHksaSMfuc7eJtLmpm69E" type="button">
-          <span class="copy-text">AKZiBrfJWbtU1ppiyP7i5iQWHksaSMfuc7eJtLmpm69E</span>
-          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2"/>
-            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
-          </svg>
-        </button>
-        <p class="wallet-note muted">All wallet activity is trackable on-chain via Solscan and Birdeye.</p>
-      </div>
-
-      <div class="wallet-card card-glass reveal" data-reveal="up" data-delay="2">
-        <div class="wallet-head">
-          <span class="eyebrow" style="margin:0;">Burn wallet</span>
-          <span class="chip chip-next">Sporadic burns</span>
-        </div>
-        <button class="copy-pill mono" data-copy="39eGpD2GwCM6eyvx8o1xtZ8YKNAVc5biv7gcvk8yPMrd" type="button">
-          <span class="copy-text">39eGpD2GwCM6eyvx8o1xtZ8YKNAVc5biv7gcvk8yPMrd</span>
-          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2"/>
-            <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
-          </svg>
-        </button>
-        <p class="wallet-note muted">Sporadic burns from the development reserve to reinforce scarcity.</p>
-      </div>
-
-      <div class="wallet-card card-glass card-cyan reveal" data-reveal="up" data-delay="3">
-        <div class="wallet-head">
-          <span class="eyebrow" style="margin:0;color:var(--vltn-cyan);">Streamflow lock</span>
-          <span class="chip chip-live">10%</span>
-        </div>
-        <p class="text-cyan mono lock-amt">100,000,000 VLTN</p>
-        <p class="wallet-note muted">Locked through Streamflow — verifiable on-chain. More tokens locked as the project grows.</p>
-        <a href="https://app.streamflow.finance/contract/solana/mainnet/3Zohjg1BL1BqEqJVoxdjB1aTyfYV2QB7y6tcswXxjSmx?new=" target="_blank" rel="noopener" class="btn btn-cyan btn-sm">View on Streamflow →</a>
-      </div>
-    </div>
-  </div>
-</section>
-  <section class="section section-buy" id="buy">
-  <div class="container">
-    <header class="section-head reveal" data-reveal="up">
-      <span class="eyebrow">// Onboarding</span>
-      <h2 class="section-title">Get $VLTN in <span class="accent">four steps.</span></h2>
-      <p class="section-lead">If you've used a Solana wallet before, you'll be in under two minutes.</p>
-    </header>
-
-    <ol class="steps">
-      <li class="step card-glass reveal" data-reveal="up" data-delay="1">
-        <span class="step-num">01</span>
-        <h3 class="step-title">Get a Solana wallet</h3>
-        <p class="step-desc">Install <a href="https://phantom.app" target="_blank" rel="noopener" class="link">Phantom</a> on desktop or mobile. Free, non-custodial, takes 30 seconds.</p>
-      </li>
-      <li class="step card-glass reveal" data-reveal="up" data-delay="2">
-        <span class="step-num">02</span>
-        <h3 class="step-title">Fund with SOL</h3>
-        <p class="step-desc">Buy SOL on any exchange and withdraw to your Phantom address. Keep some for fees (~0.005 SOL/trade).</p>
-      </li>
-      <li class="step card-glass reveal" data-reveal="up" data-delay="3">
-        <span class="step-num">03</span>
-        <h3 class="step-title">Open Raydium</h3>
-        <p class="step-desc">Go to Raydium swap, paste the official contract: <span class="mono text-neon">9Z3FmH…GPpump</span> Always verify before swapping.</p>
-      </li>
-      <li class="step card-glass reveal" data-reveal="up" data-delay="4">
-        <span class="step-num">04</span>
-        <h3 class="step-title">Swap SOL → VLTN</h3>
-        <p class="step-desc">Set slippage to 1–2% on Raydium, confirm in Phantom, and welcome to the Ledger League.</p>
-        <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener" class="btn btn-neon btn-sm">Open Raydium →</a>
-      </li>
-    </ol>
-  </div>
-</section>
-  <section class="section section-roadmap" id="roadmap">
-  <div class="container">
-    <header class="section-head reveal" data-reveal="up">
-      <span class="eyebrow">// Roadmap</span>
-      <h2 class="section-title">From launch to <span class="accent">universe.</span></h2>
-      <p class="section-lead">Four phases. Built step by step. No shortcuts.</p>
-    </header>
-
-    <ol class="timeline">
-      
-        <li class="phase phase-done reveal" data-reveal="up" data-delay="1">
-          <div class="phase-marker">
-            <span class="phase-num">01</span>
-            <span class="phase-line" aria-hidden="true"></span>
-          </div>
-          <div class="phase-card card-glass">
-            <div class="phase-head">
-              <h3 class="phase-title">Phase 1 · Launch</h3>
-              <span class="chip chip-done">Live</span>
-            </div>
-            <ul class="phase-items">
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Deploy token on Pump.fun</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Activate wallets and anti-bot protection</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>First wave of holders and content</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>DEX Screener listing</span>
-                </li>
-              
-            </ul>
-          </div>
-        </li>
-      
-        <li class="phase phase-live reveal" data-reveal="up" data-delay="2">
-          <div class="phase-marker">
-            <span class="phase-num">02</span>
-            <span class="phase-line" aria-hidden="true"></span>
-          </div>
-          <div class="phase-card card-glass">
-            <div class="phase-head">
-              <h3 class="phase-title">Phase 2 · Awareness</h3>
-              <span class="chip chip-live">In Progress</span>
-            </div>
-            <ul class="phase-items">
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Meme campaign and reels</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Influencer partnerships</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Influencer ambassador program</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>First community rewards</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Velatron merchandise</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Velatron Bot utility</span>
-                </li>
-              
-            </ul>
-          </div>
-        </li>
-      
-        <li class="phase phase-next reveal" data-reveal="up" data-delay="3">
-          <div class="phase-marker">
-            <span class="phase-num">03</span>
-            <span class="phase-line" aria-hidden="true"></span>
-          </div>
-          <div class="phase-card card-glass">
-            <div class="phase-head">
-              <h3 class="phase-title">Phase 3 · Expansion</h3>
-              <span class="chip chip-next">Next</span>
-            </div>
-            <ul class="phase-items">
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Aggregator listings (Birdeye, Gecko, CMC)</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Exchange listings</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Telegram bots &amp; NFT integration</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Real video game</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Merchandise brand</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Staking design</span>
-                </li>
-              
-            </ul>
-          </div>
-        </li>
-      
-        <li class="phase phase-planned reveal" data-reveal="up" data-delay="4">
-          <div class="phase-marker">
-            <span class="phase-num">04</span>
-            <span class="phase-line" aria-hidden="true"></span>
-          </div>
-          <div class="phase-card card-glass">
-            <div class="phase-head">
-              <h3 class="phase-title">Phase 4 · Velatron Universe</h3>
-              <span class="chip chip-planned">Vision</span>
-            </div>
-            <ul class="phase-items">
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>PDX Beam integration</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Animal protection initiative</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Web comics platform</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Short animated videos</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Merch, collabs, and events</span>
-                </li>
-              
-                <li>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="phase-tick">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>Real metaverse build</span>
-                </li>
-              
-            </ul>
-          </div>
-        </li>
-      
-    </ol>
-  </div>
-</section>
-  <section class="section-banner" id="banner" aria-label="Velatron Universe">
-  <div class="banner-frame">
-    <img src="/static/images/velatron-banner.jpg"
-         alt="Velatron silhouette overlooking the neon citadel — Enter the Velatron Universe"
-         class="banner-img reveal" data-reveal="fade" loading="lazy" decoding="async">
-    <div class="banner-overlay" aria-hidden="true"></div>
-    <div class="banner-content reveal" data-reveal="up">
-      <span class="eyebrow">// Universe</span>
-      <h2 class="banner-title">Enter the <span class="accent">Velatron Universe</span></h2>
-      <p class="banner-sub">Comics. Music. Games. A meme token forged into a mythos.</p>
-      <a href="#ecosystem" class="btn btn-neon">Explore the Ecosystem ↓</a>
-    </div>
-  </div>
-</section>
-  <section class="section section-utility" id="utility">
-  <div class="container">
-    <div class="utility-card card-glass reveal" data-reveal="scale">
-      <div class="utility-glow" aria-hidden="true"></div>
-
-      <div class="utility-copy">
-        <span class="eyebrow">// Utility · Real-world</span>
-        <h2 class="section-title">Velatron <span class="accent-cyan">×</span> PDX Beam.</h2>
-        <p class="section-lead">A new era of decentralized shopping. Holders will buy anything, anywhere, with crypto (CTC) — through the Velatron × PDX Beam alliance.</p>
-        <div class="utility-points">
-          <div class="utility-point"><span class="point-icon">🛒</span><span>Pay anywhere</span></div>
-          <div class="utility-point"><span class="point-icon">⚡</span><span>Settle in seconds</span></div>
-          <div class="utility-point"><span class="point-icon">🔗</span><span>On-chain receipts</span></div>
-        </div>
-      </div>
-
-      <div class="utility-visual" aria-hidden="true">
-        <div class="utility-orb"></div>
-        <div class="utility-rings">
-          <span class="ring r1"></span>
-          <span class="ring r2"></span>
-          <span class="ring r3"></span>
-        </div>
-        <div class="utility-symbol">⇋</div>
-      </div>
-    </div>
-  </div>
-</section>
-  <section class="section section-ecosystem" id="ecosystem">
-  <div class="container">
-    <header class="section-head reveal" data-reveal="up">
-      <span class="eyebrow">// Ecosystem</span>
-      <h2 class="section-title">More than a token. <span class="accent">A universe.</span></h2>
-      <p class="section-lead">Comics, music, games — built around the Velatron mythos. Connect your wallet to unlock gated content.</p>
-    </header>
-
-    <div class="grid grid-3 ecosystem-grid">
-      <a href="/comic" class="ecosystem-card card-glass tilt reveal" data-reveal="up" data-delay="1">
-        <div class="ecosystem-bg ecosystem-bg-comic" aria-hidden="true"></div>
-        <div class="ecosystem-content">
-          <span class="chip chip-live">Live</span>
-          <h3 class="card-title">Velatron Comics</h3>
-          <p class="card-text">The Dark Warrior, Cronicles, Guardian of the Bullrun, Signal — read paginated AVIF chapters. Token-gated unlocks for holders.</p>
-          <span class="ecosystem-cta">Enter the reader →</span>
-        </div>
+    <div class="nf-actions reveal" data-reveal="up" data-delay="3">
+      <a href="/" class="btn btn-neon btn-lg">
+        <span>Return to the Bullrun</span>
+        <span aria-hidden="true">→</span>
       </a>
-
-      <a href="/music/" class="ecosystem-card card-glass tilt reveal" data-reveal="up" data-delay="2">
-        <div class="ecosystem-bg ecosystem-bg-music" aria-hidden="true"></div>
-        <div class="ecosystem-content">
-          <span class="chip chip-live">Live</span>
-          <h3 class="card-title">Velatron Beats</h3>
-          <p class="card-text">Original soundtracks across pump, chill, rap, and themed collections. Stream the moodboard of the bullrun.</p>
-          <span class="ecosystem-cta">Open the player →</span>
-        </div>
-      </a>
-
-      <a href="/game/" class="ecosystem-card card-glass tilt reveal" data-reveal="up" data-delay="3">
-        <div class="ecosystem-bg ecosystem-bg-game" aria-hidden="true"></div>
-        <div class="ecosystem-content">
-          <span class="chip chip-live">Live</span>
-          <h3 class="card-title">Velatron Arcade</h3>
-          <p class="card-text">Two HTML5 games: Velatron Osos (defense) and Velatron Golpes (combat). High scores incoming on-chain.</p>
-          <span class="ecosystem-cta">Play now →</span>
-        </div>
-      </a>
+      <a href="/whitepaper" class="btn btn-ghost btn-lg">Read the Whitepaper</a>
     </div>
-  </div>
-</section>
-  <section class="section section-listings" id="listings">
-  <div class="container">
-    <header class="section-head reveal" data-reveal="up">
-      <span class="eyebrow">// Listing Targets</span>
-      <h2 class="section-title">Where we're <span class="accent-cyan">heading.</span></h2>
-      <p class="section-lead">Phase-3 ambitions. Listed when volume, holders, and timing align — never sooner.</p>
-    </header>
 
-    <div class="marquee reveal" data-reveal="fade">
-      <div class="marquee-track">
-        
-          <div class="marquee-item"><img src="https://www.cointribune.com/app/uploads/2023/05/Binance-cryptos--1024x683.png" alt="Binance"></div>
-        
-          <div class="marquee-item"><img src="https://images.ctfassets.net/sygt3q11s4a9/6jPp0W7xH2Pe8kwUS79ZSm/f09d08fc9da1c6e82efffcfa48f2a29d/CB_blog_image.png" alt="Coinbase"></div>
-        
-          <div class="marquee-item"><img src="https://www.crypto-insiders.nl/wp-content/uploads/2023/09/bybit_hero.jpg" alt="Bybit"></div>
-        
-          <div class="marquee-item"><img src="https://static.vecteezy.com/system/resources/previews/014/743/273/non_2x/kucoin-cryptocurrency-stock-market-name-with-logo-on-abstract-digital-background-crypto-stock-exchange-for-news-and-media-eps10-vector.jpg" alt="KuCoin"></div>
-        
-        
-          <div class="marquee-item" aria-hidden="true"><img src="https://www.cointribune.com/app/uploads/2023/05/Binance-cryptos--1024x683.png" alt=""></div>
-        
-          <div class="marquee-item" aria-hidden="true"><img src="https://images.ctfassets.net/sygt3q11s4a9/6jPp0W7xH2Pe8kwUS79ZSm/f09d08fc9da1c6e82efffcfa48f2a29d/CB_blog_image.png" alt=""></div>
-        
-          <div class="marquee-item" aria-hidden="true"><img src="https://www.crypto-insiders.nl/wp-content/uploads/2023/09/bybit_hero.jpg" alt=""></div>
-        
-          <div class="marquee-item" aria-hidden="true"><img src="https://static.vecteezy.com/system/resources/previews/014/743/273/non_2x/kucoin-cryptocurrency-stock-market-name-with-logo-on-abstract-digital-background-crypto-stock-exchange-for-news-and-media-eps10-vector.jpg" alt=""></div>
-        
+    <div class="nf-quick reveal" data-reveal="fade" data-delay="4">
+      <span class="muted mono nf-quick-label">Try these instead</span>
+      <div class="nf-quick-grid">
+        <a class="nf-quick-card card-glass" href="/#lore">
+          <span class="nf-quick-icon">📖</span>
+          <span class="nf-quick-name">Lore</span>
+          <span class="nf-quick-sub">Origin · powers · villains</span>
+        </a>
+        <a class="nf-quick-card card-glass" href="/#tokenomics">
+          <span class="nf-quick-icon">🪙</span>
+          <span class="nf-quick-name">Tokenomics</span>
+          <span class="nf-quick-sub">Supply · lock · wallets</span>
+        </a>
+        <a class="nf-quick-card card-glass" href="/comic">
+          <span class="nf-quick-icon">💥</span>
+          <span class="nf-quick-name">Comics</span>
+          <span class="nf-quick-sub">Token-gated reader</span>
+        </a>
+        <a class="nf-quick-card card-glass" href="/game/">
+          <span class="nf-quick-icon">🎮</span>
+          <span class="nf-quick-name">Arcade</span>
+          <span class="nf-quick-sub">Osos &amp; Golpes</span>
+        </a>
       </div>
     </div>
-  </div>
-</section>
-  <section class="section section-faq" id="faq">
-  <div class="container container-narrow">
-    <header class="section-head reveal" data-reveal="up">
-      <span class="eyebrow">// FAQ</span>
-      <h2 class="section-title">Quick answers.</h2>
-      <p class="section-lead">If something's missing, hit us in Telegram or X.</p>
-    </header>
 
-    <div class="faq-list">
-      
-        <details class="faq-item reveal" data-reveal="up" data-delay="1">
-          <summary>
-            <span class="faq-q">What is VLTN?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </summary>
-          <div class="faq-a">
-            <p>Velatron (VLTN) is a community-driven token built on Solana, focused on long-term growth, transparency, and a strong decentralized investor community. Beyond the token, Velatron is a comic-book universe with characters, lore, music, and games.</p>
-          </div>
-        </details>
-      
-        <details class="faq-item reveal" data-reveal="up" data-delay="2">
-          <summary>
-            <span class="faq-q">Where can I buy VLTN?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </summary>
-          <div class="faq-a">
-            <p>VLTN trades on Solana via Raydium. The official contract is 9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump — always verify the address before swapping. Use the &#39;Buy VLTN&#39; button or the live DEX Screener chart.</p>
-          </div>
-        </details>
-      
-        <details class="faq-item reveal" data-reveal="up" data-delay="3">
-          <summary>
-            <span class="faq-q">Is liquidity locked?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </summary>
-          <div class="faq-a">
-            <p>Yes. 100,000,000 VLTN (10% of total supply) is locked through Streamflow, with on-chain receipts viewable via Solscan and Birdeye. Additional tokens will be locked as the project grows.</p>
-          </div>
-        </details>
-      
-        <details class="faq-item reveal" data-reveal="up" data-delay="4">
-          <summary>
-            <span class="faq-q">What is the tax on transactions?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </summary>
-          <div class="faq-a">
-            <p>0%. No buy tax, no sell tax. The contract is non-upgradable.</p>
-          </div>
-        </details>
-      
-        <details class="faq-item reveal" data-reveal="up" data-delay="1">
-          <summary>
-            <span class="faq-q">Why does Velatron have a comic, music, and games?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </summary>
-          <div class="faq-a">
-            <p>The vision is the first meme token that feels like a comic-book universe. Characters, music, and arcade games turn holders into participants in the story rather than passive bag-holders.</p>
-          </div>
-        </details>
-      
-        <details class="faq-item reveal" data-reveal="up" data-delay="2">
-          <summary>
-            <span class="faq-q">What&#39;s PDX Beam?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </summary>
-          <div class="faq-a">
-            <p>Velatron x PDX Beam is the alliance that unlocks real-world utility — buy anything, anywhere, with crypto (CTC). Real adoption, not slideware.</p>
-          </div>
-        </details>
-      
-        <details class="faq-item reveal" data-reveal="up" data-delay="3">
-          <summary>
-            <span class="faq-q">When CEX listings?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </summary>
-          <div class="faq-a">
-            <p>Phase 3 of the roadmap: aggregator listings (Birdeye, Gecko, CMC) first, followed by exchange targets including the names you&#39;d expect. Listings depend on volume, holders, and market readiness — we&#39;ll announce when ready.</p>
-          </div>
-        </details>
-      
-        <details class="faq-item reveal" data-reveal="up" data-delay="4">
-          <summary>
-            <span class="faq-q">Is this financial advice?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </summary>
-          <div class="faq-a">
-            <p>No. Velatron is a meme token built for storytelling, fun, and community. Crypto is volatile. Do your own research and only allocate what you can afford to lose.</p>
-          </div>
-        </details>
-      
-    </div>
+    <p class="nf-meta mono muted">
+      <span data-live="status"><span class="live-dot"></span></span>
+      Path requested: <code class="nf-path" id="nf-path">…</code>
+    </p>
   </div>
-</section>
-  <section class="section section-socials" id="socials">
-  <div class="container">
-    <header class="section-head reveal" data-reveal="up">
-      <span class="eyebrow">// Community</span>
-      <h2 class="section-title">This is your <span class="accent">bullrun.</span></h2>
-      <p class="section-lead">We don't do followers — we do believers. Join the league.</p>
-    </header>
+</main>
 
-    <div class="socials-grid">
-      
-        <a href="https://x.com/VelatronCrypto" target="_blank" rel="noopener"
-           class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="1">
-          <span class="social-icon">𝕏</span>
-          <span class="social-name">X / Twitter</span>
-          <span class="social-handle muted mono">@VelatronCrypto</span>
-        </a>
-      
-        <a href="https://t.me/velatron5B" target="_blank" rel="noopener"
-           class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="2">
-          <span class="social-icon">✈</span>
-          <span class="social-name">Telegram</span>
-          <span class="social-handle muted mono">t.me/velatron5B</span>
-        </a>
-      
-        <a href="https://tiktok.com/@xyourmeme" target="_blank" rel="noopener"
-           class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="3">
-          <span class="social-icon">♪</span>
-          <span class="social-name">TikTok</span>
-          <span class="social-handle muted mono">@xyourmeme</span>
-        </a>
-      
-        <a href="https://facebook.com/people/Velatron-Crypto/" target="_blank" rel="noopener"
-           class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="4">
-          <span class="social-icon">f</span>
-          <span class="social-name">Facebook</span>
-          <span class="social-handle muted mono">Velatron Crypto</span>
-        </a>
-      
-        <a href="https://dexscreener.com/solana/br9ftpz3mmvzcpaacqcjqjxgvbmitntdb31odyq7paje" target="_blank" rel="noopener"
-           class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="1">
-          <span class="social-icon">📈</span>
-          <span class="social-name">DEX Screener</span>
-          <span class="social-handle muted mono">Live chart</span>
-        </a>
-      
-        <a href="https://moontok.io/coins/velatron" target="_blank" rel="noopener"
-           class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="2">
-          <span class="social-icon">🌙</span>
-          <span class="social-name">MoonTok</span>
-          <span class="social-handle muted mono">Listing</span>
-        </a>
-      
-        <a href="https://gempump.io/en/token/velatron2" target="_blank" rel="noopener"
-           class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="3">
-          <span class="social-icon">💎</span>
-          <span class="social-name">GemPump</span>
-          <span class="social-handle muted mono">Listing</span>
-        </a>
-      
-        <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump" target="_blank" rel="noopener"
-           class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="4">
-          <span class="social-icon">⇋</span>
-          <span class="social-name">Raydium</span>
-          <span class="social-handle muted mono">Swap</span>
-        </a>
-      
-    </div>
-  </div>
-</section>
-  <section class="section section-contact" id="contact">
-  <div class="container container-narrow">
-    <div class="contact-card card-glass reveal" data-reveal="up">
-      <div class="contact-glow" aria-hidden="true"></div>
-      <span class="eyebrow">// Contact</span>
-      <h2 class="section-title">Talk to the <span class="accent">team.</span></h2>
-      <p class="section-lead">Partnerships, press, integrations — drop a line.</p>
-      <a href="mailto:contact@velatrontoken.com" class="btn btn-neon btn-lg">contact@velatrontoken.com</a>
-    </div>
-  </div>
-</section>
+<script>
+  (function () {
+    var el = document.getElementById("nf-path");
+    if (!el) return;
+    var p = window.location.pathname + window.location.search;
+    el.textContent = p.length > 60 ? p.slice(0, 57) + "…" : p;
+  })();
+</script>
 
 
   
@@ -1098,7 +179,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="40" height="40" decoding="async">
+          <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="40" height="40" decoding="async" draggable="false">
           <span class="brand-name">VELATRON</span>
         </div>
         <p class="muted footer-tag">Velatron (VLTN) — born in the blockchain core, forged for the green candle. Live on Solana since February 2026.</p>
@@ -1138,13 +219,13 @@
       <div class="footer-col">
         <h4 class="footer-h">Community</h4>
         
-          <a href="https://x.com/VelatronCrypto" target="_blank" rel="noopener">X / Twitter</a>
+          <a href="https://x.com/VelatronX" target="_blank" rel="noopener">X / Twitter</a>
         
           <a href="https://t.me/velatron5B" target="_blank" rel="noopener">Telegram</a>
         
           <a href="https://tiktok.com/@xyourmeme" target="_blank" rel="noopener">TikTok</a>
         
-          <a href="https://facebook.com/people/Velatron-Crypto/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.facebook.com/profile.php?id=61584542687274" target="_blank" rel="noopener">Facebook</a>
         
         <a href="mailto:contact@velatrontoken.com">contact@velatrontoken.com</a>
       </div>
@@ -1158,14 +239,13 @@
 </footer>
   
 
-  <script src="/static/js/modules/swal-theme.js?v=1778444561"></script>
-  <script src="/static/js/wallet/phantom.js?v=1778444561"></script>
-  <script src="/static/js/modules/nav.js?v=1778444561"></script>
-  <script src="/static/js/main.js?v=1778444561"></script>
+  <script src="/static/js/modules/swal-theme.js?v=1781969117"></script>
+  <script src="/static/js/wallet/phantom.js?v=1781969117"></script>
+  <script src="/static/js/modules/nav.js?v=1781969117"></script>
+  <script src="/static/js/main.js?v=1781969117"></script>
+  <script src="/static/js/modules/konami.js?v=1781969117"></script>
   
-  <script src="/static/js/modules/reveal.js"></script>
-  <script src="/static/js/modules/copy.js"></script>
-  <script src="/static/js/modules/scrollspy.js"></script>
+  <script src="/static/js/modules/reveal.js?v=1781969117"></script>
 
 </body>
 </html>

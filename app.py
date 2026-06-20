@@ -224,6 +224,16 @@ def legal_page():
     return render_template("pages/legal_disclaimer.html")
 
 
+@app.route("/404")
+def not_found_page():
+    return render_template("pages/404.html"), 404
+
+
+@app.errorhandler(404)
+def handle_404(e):
+    return render_template("pages/404.html"), 404
+
+
 @app.route("/music/")
 def music():
     return render_template("music/index.html")

@@ -16,21 +16,21 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.6/lib/index.iife.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/main.css?v=1778444561">
+  <link rel="stylesheet" href="/static/css/main.css?v=1781969117">
   
   <meta name="description" content="Velatron (VLTN) — the Guardian of the Bullrun. A community-driven Solana token with comics, music, games, and real utility through PDX Beam.">
   <meta property="og:title" content="Velatron — The Guardian of the Bullrun">
-  <meta property="og:description" content="VLTN. Live on Solana. 0% tax, 10% locked, 1B supply. Comics, music, games, and real-world utility.">
+  <meta property="og:description" content="VLTN. Live on Solana. 0% tax, 1B supply. Comics, music, games, and real-world utility.">
   <link rel="stylesheet" href="/static/css/pages/landing.css">
 
 </head>
 <body class="landing-page">
   
     <header class="site-header">
-  <a href="/" class="brand">
-    <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="36" height="36" decoding="async">
+  <button type="button" class="brand brand-button" data-href="/" aria-label="Velatron home">
+    <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="" width="36" height="36" decoding="async" draggable="false">
     <span class="brand-name">VELATRON</span>
-  </a>
+  </button>
 
   <nav class="primary-nav">
     <a href="/#lore" data-anchor="lore">Lore</a>
@@ -129,9 +129,8 @@
 
       <div class="hero-meta reveal" data-reveal="fade" data-delay="4">
         <div class="meta-item"><span class="muted">Chain</span><strong>Solana</strong></div>
-        <div class="meta-item"><span class="muted">Supply</span><strong class="mono">1,000,000,000</strong></div>
+        <div class="meta-item"><span class="muted">Supply</span><strong class="mono"><span class="counter" data-target="1,000,000,000">1,000,000,000</span></strong></div>
         <div class="meta-item"><span class="muted">Tax</span><strong class="text-neon">0%</strong></div>
-        <div class="meta-item"><span class="muted">Locked</span><strong class="text-cyan">10%</strong></div>
       </div>
     </div>
 
@@ -140,14 +139,23 @@
         <img src="/static/images/velatron-solana.jpg"
              alt="Velatron forging a Solana sigil amid the matrix code rain"
              class="hero-art-img" loading="eager" decoding="async">
-        <span class="hero-art-chip">
+        <span class="hero-art-chip" data-live="status">
           <span class="live-dot"></span>
-          <span class="mono">VLTN/SOL · mainnet</span>
+          <span class="mono"><span data-live="symbol">VLTN/SOL</span> · live</span>
         </span>
-        <div class="hero-art-strip">
-          <div><span class="muted">Holders</span><strong>5.4K+</strong></div>
-          <div><span class="muted">Locked</span><strong class="text-cyan">10%</strong></div>
-          <div><span class="muted">Tax</span><strong class="text-neon">0%</strong></div>
+        <div class="hero-art-strip live-stats">
+          <div>
+            <span class="muted">Price</span>
+            <strong class="mono" data-live="price">—</strong>
+          </div>
+          <div>
+            <span class="muted">24h</span>
+            <strong class="mono" data-live="change24h">—</strong>
+          </div>
+          <div>
+            <span class="muted">Market Cap</span>
+            <strong class="mono" data-live="marketcap">—</strong>
+          </div>
         </div>
       </figure>
       <div class="hero-glow float-y" aria-hidden="true"></div>
@@ -165,9 +173,6 @@
       </svg>
     </button>
     <span class="pill pill-neon">0% Tax</span>
-    <a class="pill pill-cyan" href="https://app.streamflow.finance/contract/solana/mainnet/3Zohjg1BL1BqEqJVoxdjB1aTyfYV2QB7y6tcswXxjSmx?new=" target="_blank" rel="noopener">
-      🔒 10% Locked
-    </a>
     <span class="pill">⛓ Solana</span>
     <a class="pill" href="https://dexscreener.com/solana/br9ftpz3mmvzcpaacqcjqjxgvbmitntdb31odyq7paje" target="_blank" rel="noopener">📈 Live chart</a>
   </div>
@@ -374,14 +379,6 @@
           </span>
         </div>
       
-        <div class="badge-stat">
-          <span class="label">Locked</span>
-          <span class="value">
-            <span class="counter" data-target="10">10</span>
-            <span class="suffix">%</span>
-          </span>
-        </div>
-      
     </div>
 
     <div class="tokenomics-grid">
@@ -402,13 +399,13 @@
             <div class="dist-meta">
               <div class="dist-head">
                 <span class="dist-label">Liquidity Pool</span>
-                <span class="dist-pct mono">40%</span>
+                <span class="dist-pct mono"><span class="counter" data-target="40">40</span>%</span>
               </div>
               <div class="dist-sub">
-                <span class="mono muted">400,000,000 VLTN</span>
+                <span class="mono muted"><span class="counter" data-target="400,000,000">400,000,000</span> VLTN</span>
                 <span class="muted dist-blurb">· Trading stability, sustainable growth</span>
               </div>
-              <div class="dist-bar"><span style="width: 40%; background: #4dff5a;"></span></div>
+              <div class="dist-bar"><span data-bar-target="40" style="width: 0%; background: #4dff5a;"></span></div>
             </div>
           </li>
         
@@ -417,13 +414,13 @@
             <div class="dist-meta">
               <div class="dist-head">
                 <span class="dist-label">Community &amp; Ecosystem</span>
-                <span class="dist-pct mono">35%</span>
+                <span class="dist-pct mono"><span class="counter" data-target="35">35</span>%</span>
               </div>
               <div class="dist-sub">
-                <span class="mono muted">350,000,000 VLTN</span>
+                <span class="mono muted"><span class="counter" data-target="350,000,000">350,000,000</span> VLTN</span>
                 <span class="muted dist-blurb">· Rewards, partnerships, expansion</span>
               </div>
-              <div class="dist-bar"><span style="width: 35%; background: #3ad6ff;"></span></div>
+              <div class="dist-bar"><span data-bar-target="35" style="width: 0%; background: #3ad6ff;"></span></div>
             </div>
           </li>
         
@@ -432,13 +429,13 @@
             <div class="dist-meta">
               <div class="dist-head">
                 <span class="dist-label">Marketing &amp; Growth</span>
-                <span class="dist-pct mono">15%</span>
+                <span class="dist-pct mono"><span class="counter" data-target="15">15</span>%</span>
               </div>
               <div class="dist-sub">
-                <span class="mono muted">150,000,000 VLTN</span>
+                <span class="mono muted"><span class="counter" data-target="150,000,000">150,000,000</span> VLTN</span>
                 <span class="muted dist-blurb">· Campaigns, influencers, brand</span>
               </div>
-              <div class="dist-bar"><span style="width: 15%; background: #ffb547;"></span></div>
+              <div class="dist-bar"><span data-bar-target="15" style="width: 0%; background: #ffb547;"></span></div>
             </div>
           </li>
         
@@ -447,13 +444,13 @@
             <div class="dist-meta">
               <div class="dist-head">
                 <span class="dist-label">Development &amp; Operations</span>
-                <span class="dist-pct mono">10%</span>
+                <span class="dist-pct mono"><span class="counter" data-target="10">10</span>%</span>
               </div>
               <div class="dist-sub">
-                <span class="mono muted">100,000,000 VLTN</span>
+                <span class="mono muted"><span class="counter" data-target="100,000,000">100,000,000</span> VLTN</span>
                 <span class="muted dist-blurb">· Infrastructure, future builds</span>
               </div>
-              <div class="dist-bar"><span style="width: 10%; background: #a78bfa;"></span></div>
+              <div class="dist-bar"><span data-bar-target="10" style="width: 0%; background: #a78bfa;"></span></div>
             </div>
           </li>
         
@@ -510,15 +507,6 @@
         <p class="wallet-note muted">Sporadic burns from the development reserve to reinforce scarcity.</p>
       </div>
 
-      <div class="wallet-card card-glass card-cyan reveal" data-reveal="up" data-delay="3">
-        <div class="wallet-head">
-          <span class="eyebrow" style="margin:0;color:var(--vltn-cyan);">Streamflow lock</span>
-          <span class="chip chip-live">10%</span>
-        </div>
-        <p class="text-cyan mono lock-amt">100,000,000 VLTN</p>
-        <p class="wallet-note muted">Locked through Streamflow — verifiable on-chain. More tokens locked as the project grows.</p>
-        <a href="https://app.streamflow.finance/contract/solana/mainnet/3Zohjg1BL1BqEqJVoxdjB1aTyfYV2QB7y6tcswXxjSmx?new=" target="_blank" rel="noopener" class="btn btn-cyan btn-sm">View on Streamflow →</a>
-      </div>
     </div>
   </div>
 </section>
@@ -937,18 +925,6 @@
       
         <details class="faq-item reveal" data-reveal="up" data-delay="3">
           <summary>
-            <span class="faq-q">Is liquidity locked?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </summary>
-          <div class="faq-a">
-            <p>Yes. 100,000,000 VLTN (10% of total supply) is locked through Streamflow, with on-chain receipts viewable via Solscan and Birdeye. Additional tokens will be locked as the project grows.</p>
-          </div>
-        </details>
-      
-        <details class="faq-item reveal" data-reveal="up" data-delay="4">
-          <summary>
             <span class="faq-q">What is the tax on transactions?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"/>
@@ -959,7 +935,7 @@
           </div>
         </details>
       
-        <details class="faq-item reveal" data-reveal="up" data-delay="1">
+        <details class="faq-item reveal" data-reveal="up" data-delay="4">
           <summary>
             <span class="faq-q">Why does Velatron have a comic, music, and games?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -971,7 +947,7 @@
           </div>
         </details>
       
-        <details class="faq-item reveal" data-reveal="up" data-delay="2">
+        <details class="faq-item reveal" data-reveal="up" data-delay="1">
           <summary>
             <span class="faq-q">What&#39;s PDX Beam?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -983,7 +959,7 @@
           </div>
         </details>
       
-        <details class="faq-item reveal" data-reveal="up" data-delay="3">
+        <details class="faq-item reveal" data-reveal="up" data-delay="2">
           <summary>
             <span class="faq-q">When CEX listings?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -995,7 +971,7 @@
           </div>
         </details>
       
-        <details class="faq-item reveal" data-reveal="up" data-delay="4">
+        <details class="faq-item reveal" data-reveal="up" data-delay="3">
           <summary>
             <span class="faq-q">Is this financial advice?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1020,11 +996,11 @@
 
     <div class="socials-grid">
       
-        <a href="https://x.com/VelatronCrypto" target="_blank" rel="noopener"
+        <a href="https://x.com/VelatronX" target="_blank" rel="noopener"
            class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="1">
           <span class="social-icon">𝕏</span>
           <span class="social-name">X / Twitter</span>
-          <span class="social-handle muted mono">@VelatronCrypto</span>
+          <span class="social-handle muted mono">@VelatronX</span>
         </a>
       
         <a href="https://t.me/velatron5B" target="_blank" rel="noopener"
@@ -1041,7 +1017,7 @@
           <span class="social-handle muted mono">@xyourmeme</span>
         </a>
       
-        <a href="https://facebook.com/people/Velatron-Crypto/" target="_blank" rel="noopener"
+        <a href="https://www.facebook.com/profile.php?id=61584542687274" target="_blank" rel="noopener"
            class="social-tile card-glass tilt reveal" data-reveal="up" data-delay="4">
           <span class="social-icon">f</span>
           <span class="social-name">Facebook</span>
@@ -1098,7 +1074,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="40" height="40" decoding="async">
+          <img class="brand-logo" src="/static/images/vltn-logo-96.png" alt="VLTN" width="40" height="40" decoding="async" draggable="false">
           <span class="brand-name">VELATRON</span>
         </div>
         <p class="muted footer-tag">Velatron (VLTN) — born in the blockchain core, forged for the green candle. Live on Solana since February 2026.</p>
@@ -1138,13 +1114,13 @@
       <div class="footer-col">
         <h4 class="footer-h">Community</h4>
         
-          <a href="https://x.com/VelatronCrypto" target="_blank" rel="noopener">X / Twitter</a>
+          <a href="https://x.com/VelatronX" target="_blank" rel="noopener">X / Twitter</a>
         
           <a href="https://t.me/velatron5B" target="_blank" rel="noopener">Telegram</a>
         
           <a href="https://tiktok.com/@xyourmeme" target="_blank" rel="noopener">TikTok</a>
         
-          <a href="https://facebook.com/people/Velatron-Crypto/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.facebook.com/profile.php?id=61584542687274" target="_blank" rel="noopener">Facebook</a>
         
         <a href="mailto:contact@velatrontoken.com">contact@velatrontoken.com</a>
       </div>
@@ -1158,14 +1134,18 @@
 </footer>
   
 
-  <script src="/static/js/modules/swal-theme.js?v=1778444561"></script>
-  <script src="/static/js/wallet/phantom.js?v=1778444561"></script>
-  <script src="/static/js/modules/nav.js?v=1778444561"></script>
-  <script src="/static/js/main.js?v=1778444561"></script>
+  <script src="/static/js/modules/swal-theme.js?v=1781969117"></script>
+  <script src="/static/js/wallet/phantom.js?v=1781969117"></script>
+  <script src="/static/js/modules/nav.js?v=1781969117"></script>
+  <script src="/static/js/main.js?v=1781969117"></script>
+  <script src="/static/js/modules/konami.js?v=1781969117"></script>
   
-  <script src="/static/js/modules/reveal.js"></script>
-  <script src="/static/js/modules/copy.js"></script>
-  <script src="/static/js/modules/scrollspy.js"></script>
+  <script src="/static/js/modules/reveal.js?v=1781969117"></script>
+  <script src="/static/js/modules/copy.js?v=1781969117"></script>
+  <script src="/static/js/modules/scrollspy.js?v=1781969117"></script>
+  <script src="/static/js/modules/live-data.js?v=1781969117"></script>
+  <script src="/static/js/modules/counters.js?v=1781969117"></script>
+  <script src="/static/js/modules/intro.js?v=1781969117"></script>
 
 </body>
 </html>

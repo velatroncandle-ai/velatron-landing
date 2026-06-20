@@ -3,8 +3,8 @@ CONTACT_EMAIL = "contact@velatrontoken.com"
 LINKS = [
     {
         "name": "X / Twitter",
-        "handle": "@VelatronCrypto",
-        "url": "https://x.com/VelatronCrypto",
+        "handle": "@VelatronX",
+        "url": "https://x.com/VelatronX",
         "icon": "𝕏",
     },
     {
@@ -22,7 +22,7 @@ LINKS = [
     {
         "name": "Facebook",
         "handle": "Velatron Crypto",
-        "url": "https://facebook.com/people/Velatron-Crypto/",
+        "url": "https://www.facebook.com/profile.php?id=61584542687274",
         "icon": "f",
     },
     {

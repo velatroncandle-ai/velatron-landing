@@ -108,8 +108,8 @@ def copy_assets():
 
 
 def write_404(client):
-    """Provide a friendly 404 page."""
-    resp = client.get("/")
+    """Render the custom /404 template into public/404.html (Firebase auto-serves)."""
+    resp = client.get("/404")
     (PUBLIC / "404.html").write_bytes(resp.data)
 
 

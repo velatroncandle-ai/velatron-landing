@@ -22,6 +22,9 @@
         ]
       }
     ],
+    "redirects": [
+      { "source": "/home", "destination": "/", "type": 301 }
+    ],
     "rewrites": [
       { "source": "/comic", "destination": "/comic/index.html" },
       { "source": "/music", "destination": "/music/index.html" },

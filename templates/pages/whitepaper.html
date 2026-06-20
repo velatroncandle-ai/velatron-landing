@@ -16,7 +16,6 @@
       <div class="doc-meta">
         <span class="pill pill-neon">{{ TOKEN.symbol }}</span>
         <span class="pill">⛓ {{ TOKEN.chain }}</span>
-        <span class="pill pill-cyan">🔒 {{ TOKEN.locked_pct }} locked</span>
         <a class="pill" href="{{ TOKEN.solscan_url }}" target="_blank" rel="noopener">Solscan</a>
       </div>
     </header>
@@ -28,10 +27,9 @@
         <a href="#vision">2. Vision &amp; mission</a>
         <a href="#tokenomics">3. Tokenomics</a>
         <a href="#liquidity">4. Liquidity strategy</a>
-        <a href="#lock">5. Lock &amp; transparency</a>
-        <a href="#utility">6. Utility &amp; PDX Beam</a>
-        <a href="#roadmap">7. Roadmap</a>
-        <a href="#disclaimer">8. Disclaimer</a>
+        <a href="#utility">5. Utility &amp; PDX Beam</a>
+        <a href="#roadmap">6. Roadmap</a>
+        <a href="#disclaimer">7. Disclaimer</a>
       </aside>
 
       <article class="doc-body">
@@ -83,23 +81,8 @@
           <p><strong>Burn wallet</strong> for sporadic burns: <span class="mono">{{ TOKEN.burn_wallet }}</span></p>
         </section>
 
-        <section class="doc-section" id="lock">
-          <h2>5. Lock &amp; transparency</h2>
-          <div class="callout">
-            A significant portion of supply is locked to reinforce long-term stability and investor confidence.
-          </div>
-          <ul>
-            <li>Total supply — {{ TOKEN.supply_display }} VLTN</li>
-            <li>Total locked — {{ TOKEN.locked_amount }} VLTN</li>
-            <li>Percentage locked — {{ TOKEN.locked_pct }} of supply</li>
-            <li>Lock service — Streamflow (<a href="{{ TOKEN.streamflow_url }}" target="_blank" rel="noopener" class="text-neon">view contract</a>)</li>
-          </ul>
-          <p><strong>Velatron dev wallet</strong>: <span class="mono">{{ TOKEN.dev_wallet }}</span></p>
-          <p>All wallet activity is fully trackable on-chain via Solscan and Birdeye. Additional tokens will continue to be strategically locked as the project grows.</p>
-        </section>
-
         <section class="doc-section" id="utility">
-          <h2>6. Utility &amp; PDX Beam alliance</h2>
+          <h2>5. Utility &amp; PDX Beam alliance</h2>
           <p>Velatron x PDX Beam is an alliance powering a new era of decentralized shopping. Through this partnership, VLTN holders will be able to buy anything — anytime, anywhere — using crypto (CTC). Real utility, real adoption.</p>
           <p>Beyond payments, the Velatron ecosystem includes:</p>
           <ul>
@@ -111,7 +94,7 @@
         </section>
 
         <section class="doc-section" id="roadmap">
-          <h2>7. Roadmap</h2>
+          <h2>6. Roadmap</h2>
           {% for p in PHASES %}
             <h3>Phase {{ p.id }} · {{ p.title }} <span class="chip chip-{{ p.status }}" style="margin-left:8px;">{{ p.status_label }}</span></h3>
             <ul>
@@ -121,7 +104,7 @@
         </section>
 
         <section class="doc-section" id="disclaimer">
-          <h2>8. Disclaimer</h2>
+          <h2>7. Disclaimer</h2>
           <div class="callout callout-warn">
             <p><strong>This is not financial advice.</strong> Velatron is a meme token built for storytelling, fun, and community. Crypto markets are volatile. Do your own research and only allocate what you can afford to lose. Past performance does not predict future returns.</p>
           </div>
