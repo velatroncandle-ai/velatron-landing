@@ -14,6 +14,7 @@ def _env(key: str, default: str = "") -> str:
 TOKEN_MINT = _env("TOKEN_MINT", "9Z3FmHsMvETwt42RS5U5bQ6HWztorCNgbjzAWRGPpump")
 MERCHANT_WALLET = _env("MERCHANT_WALLET", "")
 RPC_URL = _env("RPC_URL", "https://api.mainnet-beta.solana.com")
+PUBLIC_RPC_URL = _env("PUBLIC_RPC_URL", "https://api.mainnet-beta.solana.com")
 ALCHEMY_API_KEY = _env("ALCHEMY_API_KEY", "")
 
 ADMIN_USER = _env("ADMIN_USER", "admin")
@@ -26,5 +27,5 @@ def public_config() -> dict:
     return {
         "tokenMint": TOKEN_MINT,
         "merchantWallet": MERCHANT_WALLET,
-        "rpcUrl": RPC_URL,
+        "rpcUrl": PUBLIC_RPC_URL,
     }

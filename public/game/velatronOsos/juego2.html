@@ -193,56 +193,22 @@
   </div>
 
   <script>
-    // ========== RANKING JSONBIN ==========
-    // ⚠️⚠️⚠️ IMPORTANTE: Este es el bin de SHIRO - DEBES CAMBIARLO POR EL TUYO DE VELATRON
-    // Ve a https://jsonbin.io y crea tu propio bin para Velatron
-    // Luego reemplaza binId y masterKey abajo con tus propios valores
-    const JSONBIN_CONFIG = {
-      binId: '691f4dd7ae596e708f65b6c9',  // ⚠️ CAMBIAR ESTO
-      masterKey: '$2a$10$oq9t/fB0f9hjxReAGWB/deEVOa5dT06U1vnBvjCr.45zL1CwUNdNG',  // ⚠️ CAMBIAR ESTO
-      baseUrl: 'https://api.jsonbin.io/v3/b/'
-    };
-
     let ranking = [];
+
+    const RANKING_STORAGE_KEY = 'velatronOsosJuego2Ranking';
 
     async function loadRanking() {
       try {
-        const response = await fetch(`${JSONBIN_CONFIG.baseUrl}${JSONBIN_CONFIG.binId}/latest`, {
-          method: 'GET',
-          headers: {
-            'X-Master-Key': JSONBIN_CONFIG.masterKey
-          }
-        });
-        
-        if (response.ok) {
-          const data = await response.json();
-          ranking = data.record.scores || [];
-          console.log("🏆 Ranking loaded:", ranking.length);
-        }
+        ranking = JSON.parse(localStorage.getItem(RANKING_STORAGE_KEY)) || [];
       } catch (error) {
-        console.log("🏆 Error loading ranking:", error);
         ranking = [];
       }
     }
 
     async function saveRanking() {
       try {
-        const response = await fetch(`${JSONBIN_CONFIG.baseUrl}${JSONBIN_CONFIG.binId}`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Master-Key': JSONBIN_CONFIG.masterKey
-          },
-          body: JSON.stringify({
-            scores: ranking
-          })
-        });
-        
-        if (response.ok) {
-          console.log("🏆 Ranking saved");
-        }
+        localStorage.setItem(RANKING_STORAGE_KEY, JSON.stringify(ranking));
       } catch (error) {
-        console.log("🏆 Error saving:", error);
       }
     }
 
@@ -285,10 +251,12 @@
           item.className = 'ranking-item';
           
           const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`;
-          item.innerHTML = `
-            <span>${medal} ${entry.name}</span>
-            <span>${entry.score} pts</span>
-          `;
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = `${medal} ${entry.name}`;
+          const scoreSpan = document.createElement('span');
+          scoreSpan.textContent = `${entry.score} pts`;
+          item.appendChild(nameSpan);
+          item.appendChild(scoreSpan);
           rankingList.appendChild(item);
         });
       }

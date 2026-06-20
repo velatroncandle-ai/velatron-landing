@@ -179,6 +179,8 @@ function formatRankingHTML(ranking, currentScore = null, currentBrowserId = null
     return '<div style="color: #888; font-size: 18px; margin: 20px 0;">No hay puntuaciones aún</div>';
   }
   
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   let html = '<div style="margin: 30px 0; max-height: 400px; overflow-y: auto;">';
   html += '<table style="width: 100%; border-collapse: collapse; font-family: \'Inter\', Arial, sans-serif;">';
   
@@ -197,15 +199,15 @@ function formatRankingHTML(ranking, currentScore = null, currentBrowserId = null
     
     // Avatar: usar foto si existe, sino emoji por defecto
     const avatar = entry.photo 
-      ? `<img src="${entry.photo}" style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid ${textColor}; vertical-align: middle; margin-right: 8px;">` 
+      ? `<img src="${escapeHtml(entry.photo)}" style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid ${textColor}; vertical-align: middle; margin-right: 8px;">`
       : '<span style="font-size: 28px; vertical-align: middle; margin-right: 8px;">👽</span>';
     
     html += `
       <tr style="background: ${bgColor}; border-bottom: 1px solid rgba(255,255,255,0.1);">
         <td style="padding: 12px 8px; text-align: center; color: ${textColor}; font-weight: ${fontWeight}; font-size: 18px; width: 12%;">${medal} #${index + 1}</td>
-        <td style="padding: 12px 8px; text-align: left; color: ${textColor}; font-weight: ${fontWeight}; font-size: 16px; width: 40%;">${avatar}${entry.name}${playerIndicator}</td>
+        <td style="padding: 12px 8px; text-align: left; color: ${textColor}; font-weight: ${fontWeight}; font-size: 16px; width: 40%;">${avatar}${escapeHtml(entry.name)}${playerIndicator}</td>
         <td style="padding: 12px 8px; text-align: center; color: ${textColor}; font-weight: ${fontWeight}; font-size: 22px; width: 18%;">${entry.score}</td>
-        <td style="padding: 12px 8px; text-align: center; color: #aaa; font-size: 11px; width: 30%;">${entry.date}</td>
+        <td style="padding: 12px 8px; text-align: center; color: #aaa; font-size: 11px; width: 30%;">${escapeHtml(entry.date)}</td>
       </tr>
     `;
   });
